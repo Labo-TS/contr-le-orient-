@@ -6,7 +6,7 @@
 'use strict';
 
 /* Ce que l'appli fournit (son script est enfermé dans un bloc) : voir initArdoise(ctx) */
-let CO={S:{joueurs:[],matchs:[],tactiques:[],exos:[]},save:async()=>false,toast:()=>{},uid:()=>akId(),shareBtn:()=>'',fmtD:s=>s,byPos:()=>0};
+let CO={S:{joueurs:[],matchs:[],tactiques:[],exos:[]},save:async()=>false,toast:()=>{},uid:()=>akId(),shareBtn:()=>'',fmtD:s=>s,byPos:()=>0,jn:j=>j.nom};
 
 /* ================= DONNÉES DE BASE ================= */
 const AK_FMT={
@@ -282,7 +282,7 @@ function akMini(doc,cls='mini',orient){
   const d=akNorm(doc);const m=akMarkup(d,{orient:orient||'h',seq:'all',k:1.7,name:typeof akNameOf==='function'?akNameOf:null});
   return`<svg class="${cls}" viewBox="0 0 ${m.V.w} ${m.V.h}" role="img" aria-label="Schéma${d.nom?' : '+akE(d.nom):''}">${m.svg}</svg>`;
 }
-function akNameOf(jid){try{return CO.S.joueurs.find(j=>j.id===jid)?.nom||''}catch(e){return''}}
+function akNameOf(jid){try{const j=CO.S.joueurs.find(j=>j.id===jid);return j?CO.jn(j):''}catch(e){return''}}
 
 /* ================= ÉDITEUR ================= */
 let akProf='tac';const AKP={};const AK_PTEAMS={tac:['A','B','GA','GB'],ent:Object.keys(AK_TEAMS)};
@@ -514,9 +514,9 @@ function akPSel(){
   const o=akObjById([...akSel][0]);let h=`<h4 class="ak-h">${akE(akLabel(o))}</h4>`;
   const sw=(cur,def)=>`<div class="ak-sw" role="group" aria-label="Couleur">${AK_SWATCH.map(c=>`<button type="button" data-akc="${c}" style="background:${c}" aria-label="Couleur ${c}" aria-pressed="${(cur||def)===c}"></button>`).join('')}</div>`;
   if(o.k==='j'){
-    const J=CO.S.joueurs.slice().sort((a,b)=>String(a.groupe).localeCompare(String(b.groupe))||a.nom.localeCompare(b.nom,'fr'));
+    const J=CO.S.joueurs.slice().sort((a,b)=>String(a.groupe).localeCompare(String(b.groupe))||CO.jn(a).localeCompare(CO.jn(b),'fr'));
     h+=`<div class="row"><div><label for="akPTm">Équipe</label><select id="akPTm" data-akf="tm">${Object.entries(AK_TEAMS).filter(([k])=>AK_PTEAMS[akProf].includes(k)||k===o.tm).map(([k,v])=>`<option value="${k}"${k===o.tm?' selected':''}>${v}</option>`).join('')}</select></div><div style="flex:0 1 90px"><label for="akPN">Numéro</label><input id="akPN" data-akf="n" maxlength="3" value="${akE(o.n)}"></div></div>
-    <div class="row" style="margin-top:8px"><div><label for="akPJ">Joueur de l'effectif</label><select id="akPJ" data-akf="jid"><option value="">—</option>${J.map(j=>`<option value="${akE(j.id)}"${j.id===o.jid?' selected':''}>${akE(j.groupe)} · ${akE(j.nom)}</option>`).join('')}</select></div><div><label for="akPL">Étiquette</label><input id="akPL" data-akf="lab" maxlength="24" value="${akE(o.lab||'')}" placeholder="Ex. Piston"></div></div>
+    <div class="row" style="margin-top:8px"><div><label for="akPJ">Joueur de l'effectif</label><select id="akPJ" data-akf="jid"><option value="">—</option>${J.map(j=>`<option value="${akE(j.id)}"${j.id===o.jid?' selected':''}>${akE(j.groupe)} · ${akE(CO.jn(j))}</option>`).join('')}</select></div><div><label for="akPL">Étiquette</label><input id="akPL" data-akf="lab" maxlength="24" value="${akE(o.lab||'')}" placeholder="Ex. Piston"></div></div>
     <p class="mut" style="margin:6px 0 0">Le nom d'un joueur de l'effectif s'affiche sous le pion mais n'est jamais partagé.</p>`}
   if(AK_EQ[o.k]){h+=`<label>Couleur</label>${sw(o.c,AK_EQ[o.k][1])}`;if(['minibut','but','echelle','haie'].includes(o.k))h+=`<div class="row" style="margin-top:8px"><div><label for="akPW">Largeur (m)</label><input id="akPW" type="number" step=".5" min=".5" max="40" data-akf="w" value="${o.w||(o.k==='but'?(AK_FMT[AD.ter.f].goal||5):o.k==='echelle'?4:o.k==='haie'?1:2)}"></div><div><label>Orientation</label><div class="acts"><button class="sm" data-akdo="rot:-45">⟲ 45°</button><button class="sm" data-akdo="rot:45">⟳ 45°</button></div></div></div>`}
   if(o.k==='zone')h+=`${akProf==='ent'?`<label for="akPZ">Nom de l'atelier</label><input id="akPZ" data-akf="lab" maxlength="40" value="${akE(o.lab||'')}">`:''}<p class="mut" style="margin:0">Les dimensions sont en mètres, à l'échelle du terrain.</p><div class="row" style="margin-top:8px"><div><label for="akPZw">Longueur (m)</label><input id="akPZw" type="number" min="1" step=".5" data-akf="w" value="${o.w}"></div><div><label for="akPZh">Largeur (m)</label><input id="akPZh" type="number" min="1" step=".5" data-akf="h" value="${o.h}"></div></div><label style="margin-top:8px">Couleur de la zone</label>${sw(o.c,'#ffffff')}<label class="chk"><input type="checkbox" data-akf="dash"${o.dash===false?'':' checked'}> Bord en pointillés</label>`;
