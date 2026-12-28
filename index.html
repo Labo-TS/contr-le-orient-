@@ -157,7 +157,8 @@ body[data-v=accueil] #nav a{color:#d3deec}body[data-v=accueil] #nav a.on{color:#
 /* accueil sur téléphone : feuille du jour */
 .hm,#hKq{display:none}
 @media(max-width:899px){#hKq{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;padding:8px 18px;background:rgba(8,22,41,.55);border:1px solid rgba(255,255,255,.55);color:#fff}#hKq[hidden]{display:none}}
-#kqDlg .chips{margin-top:14px}#kqDlg .hsl{margin:10px -14px 0}#kqDlg .lig{padding:8px 14px;min-height:64px;border-top:1px solid var(--line)}#kqDlg .lig:hover{background:var(--pan)}#kqDlg .lig .lic{background:var(--pan);font-size:1.25rem}
+#qxDlg .qx-im{display:block;width:min(100%,46vh);height:auto;margin:10px auto 0}
+:is(#kqDlg,#qxDlg) .chips{margin-top:14px}:is(#kqDlg,#qxDlg) .hsl{margin:10px -14px 0}:is(#kqDlg,#qxDlg) .lig{padding:8px 14px;min-height:64px;border-top:1px solid var(--line)}#kqDlg .lig:hover,#qxDlg .lig:hover{background:var(--pan)}:is(#kqDlg,#qxDlg) .lig .lic{background:var(--pan);font-size:1.25rem}
 @media(max-width:899px){.hm{display:block;margin:0 calc(var(--px)*-1)}.desk{display:none!important}}
 .fdj{list-style:none;margin:0;padding:22px var(--px) 6px}
 .fdj li{display:grid;grid-template-columns:50px 20px minmax(0,1fr);column-gap:10px;position:relative;padding-bottom:18px;align-items:start}
@@ -832,7 +833,7 @@ dialog .acts{margin-top:14px}
 <div class="acts" data-for="seances"><button class="pri" id="sNew">Nouvelle séance</button></div>
 <div class="acts" data-for="mabiblio"><button class="pri" id="xNew">Nouvel exercice</button></div>
 <div class="acts" data-for="calendrier"><button id="pOpen">Planifier des séances</button><button class="pri" id="eNew">Ajouter</button></div>
-<div class="acts" data-for="rpe"><button class="pri" id="moKiosk">Mode joueur</button></div>
+<div class="acts" data-for="rpe"><button id="moQx" hidden>QR code</button><button class="pri" id="moKiosk">Mode joueur</button></div>
 </div>
 <div id="toast" role="status" popover="manual"></div>
 
@@ -1281,6 +1282,7 @@ dialog .acts{margin-top:14px}
 <div class="ph-pick" style="margin-bottom:12px"><span class="av" id="jAv" style="width:72px;height:72px;font-size:26px">?</span><div><button type="button" class="sm" id="jPhB">Choisir une photo</button><input type="file" id="jPhoto" accept="image/*" hidden> <button type="button" class="sm ghost" id="jPhotoX" hidden>Retirer la photo</button><div class="mut">Les photos restent dans ton carnet privé.</div></div></div>
 <div class="row">
 <div style="flex-basis:100%"><label for="jNom">Prénom et initiale</label><input id="jNom" placeholder="Ex. Lucas M." maxlength="40" autocomplete="off"></div>
+<div style="flex-basis:100%"><label for="jPre">Prénom affiché aux joueurs (facultatif)</label><input id="jPre" maxlength="30" autocomplete="off" aria-describedby="jPreH"><div class="mut" id="jPreH">Le mode joueur montre seulement ce prénom. Remplis ce champ s’il n’est pas le bon.</div></div>
 <div><label for="jGroupe">Catégorie</label><select id="jGroupe" class="gsel"></select></div>
 <div><label for="jPoste">Poste</label><select id="jPoste"><option value="">À définir</option><option>Gardien</option><option>Défenseur</option><option>Milieu</option><option>Attaquant</option><option>Polyvalent</option></select></div>
 <div><label for="jAnnee">Année de naissance</label><input id="jAnnee" type="number" min="1950" max="2025" placeholder="2014" inputmode="numeric"></div>
@@ -1348,7 +1350,8 @@ dialog .acts{margin-top:14px}
 <dialog id="pkDlg" aria-labelledby="pkT"></dialog>
 <dialog id="kqDlg" aria-labelledby="kqT"><div class="pb"><h2 id="kqT">Mode joueur</h2><p style="margin:4px 0 0">Choisis le questionnaire, puis passe le téléphone à tes joueurs.</p>
 <div class="chips" id="kqG" role="group" aria-label="Catégorie"></div><div class="hsl" id="kqL"></div>
-<div class="acts"><button type="button" class="ghost" data-dx>Annuler</button></div></div></dialog>
+<div class="acts"><button type="button" id="kqQx" hidden>Envoyer un QR code</button><button type="button" class="ghost" data-dx>Annuler</button></div></div></dialog>
+<dialog id="qxDlg" aria-labelledby="qxH"><div class="pb"><h2 id="qxH">QR code à envoyer</h2><div id="qxB"></div></div></dialog>
 <dialog id="seDlg" aria-labelledby="seDlgH"><form method="dialog" class="pb">
 <h2 id="seDlgH" style="margin-bottom:8px">Une séance n’est pas enregistrée</h2>
 <p style="margin:0"><b id="seDlgT"></b> est encore ouverte dans le concepteur. Si tu continues, elle sera perdue.</p>
@@ -1859,9 +1862,20 @@ $('#v-rpe').addEventListener('change',e=>{const t=e.target,g=$('#moG').value,d=$
 /* ---------- MODE JOUEUR (et mode admin protégé par le code de session) ---------- */
 const KQ=[['meteo','☀️','Météo du jour'],['rpe','💪','RPE post-séance'],['hooper','⚽','Avant-match']];
 let KS=null,kFails=0,kLockUntil=0;
-/* prénom seul : on retire l'initiale finale (« Lucas M. » → « Lucas »), on garde les prénoms composés ; initiale gardée si deux joueurs ont le même prénom */
-const kBase=n=>String(n).trim().replace(/\s+\p{L}{1,2}\.?$/u,'').trim()||String(n).trim();
-const kFirst=(j,P)=>{const f=kBase(j.nom);return P.filter(p=>kBase(p.nom).toLowerCase()===f.toLowerCase()).length>1?j.nom:f};
+/* PRÉNOM SEUL en mode joueur (tablette et téléphones) : jamais le nom de famille.
+   « Lucas M. », « Lucas Martin », « Lucas MARTIN », « MARTIN Lucas » → « Lucas ». Le champ « Prénom affiché » de la fiche passe avant tout.
+   Deux prénoms identiques : on ajoute l'initiale du nom (« Lucas M. »), puis une 2e lettre, puis un numéro. */
+const kInit=/(\s+\p{L}{1,2}\.?)+$/u,kCap=t=>/\p{L}{2}/u.test(t)&&t===t.toUpperCase()&&t!==t.toLowerCase();
+const kBase=n=>{const s=String(n??'').trim().replace(/\s+/g,' '),c=s.replace(kInit,'');if(c!==s)return c;
+  const T=s.split(' '),L=T.filter(t=>!kCap(t));if(L.length&&L.length<T.length)return L.join(' ');
+  return T.slice(0,T.length>2&&/^(abd|abdel|abdou|abdoul|el)$/i.test(T[0])?2:1).join(' ')};
+const kPre=j=>j.pre||kBase(j.nom);
+const kSur=j=>{const f=kPre(j).toLowerCase().split(/\s+/);return(String(j.nom).trim().split(/\s+/).find(t=>!f.includes(t.toLowerCase()))||'').replace(/[^\p{L}]/gu,'')};
+const kFirst=(j,P)=>{if(KS?.remote)return j.nom;   // le téléphone reçoit déjà le prénom tout prêt
+  const f=kPre(j),low=f.toLowerCase(),D=P.filter(p=>kPre(p).toLowerCase()===low);if(D.length<2)return f;
+  const cut=(p,n)=>kSur(p).slice(0,n).toLowerCase(),u=kSur(j);
+  for(const n of[1,2])if(!D.some(p=>p.id!==j.id&&cut(p,n)===cut(j,n)))return u?`${f} ${u[0].toUpperCase()}${u.slice(1,n).toLowerCase()}.`:f;
+  return`${f} ${D.map(p=>p.id).sort().indexOf(j.id)+1}`};
 const kDone=(q,e)=>!!e&&(q==='rpe'?e.rpe!=null:q==='hooper'?HOQ.every(([k])=>e[k]):!!e.c);
 async function verifySessCode(pin){
   if(!/^\d{4,8}$/.test(pin))return false;
@@ -1874,7 +1888,7 @@ function kOpen(){
   document.body.classList.add('kiosk-on');$('#kiosk').hidden=false;try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}kRender();
 }
 $('#moKiosk').onclick=kOpen;
-function kClose(){clearInterval(tPoll);tPoll=null;if(KS?.guichet)EXT.guichetFermer(KS.guichet.cle);KS=null;$('#kiosk').hidden=true;document.body.classList.remove('kiosk-on');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}moRender(true);renderHome()}
+function kClose(){clearInterval(tPoll);tPoll=null;if(KS?.guichet)gLeave(KS.guichet);KS=null;$('#kiosk').hidden=true;document.body.classList.remove('kiosk-on');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}moRender(true);renderHome()}
 const kW=q=>moWork(q,moId(KS.d,KS.g),moDef(q));
 /* pages du mode joueur : ligne du haut, titre + filet, contenu, bas de page */
 const KSV=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"${d==='M5 13l4 4L19 7'?' class="k-ck"':''}><path d="${d}"/></svg>`,KCK=KSV('M5 13l4 4L19 7');
@@ -1891,7 +1905,6 @@ function kRender(){kRender0();const k=$('#kiosk');if(!KS)return;
 let tPoll=null;
 const tOpenFor=()=>KS?.guichet&&KS.guichet.q===KS.q&&KS.guichet.d===KS.d&&KS.guichet.g===KS.g;
 function tBtn(){if(!EXT||!db||KS.remote||KS.fix||typeof qrcode!=='function')return'';
-  if(KS.guichet&&!tOpenFor())return`<span class="k-tel-on">Accès téléphone ouvert pour ${esc((KQ.find(x=>x[0]===KS.guichet.q)||[,,''])[2])} · ${esc(KS.guichet.g)}</span><button class="k-admin" data-k="qrclose">Fermer l’accès</button>`;
   if(KS.d!==today())return'';
   return tOpenFor()?`<span class="k-tel-on">Accès téléphone ouvert</span><button class="k-admin" data-k="qrshow">Afficher le QR code</button><button class="k-admin" data-k="qrclose">Fermer l’accès</button>`
     :`<button class="k-admin" data-k="tel">Téléphones</button>`}
@@ -1899,17 +1912,83 @@ function tPollStart(){clearInterval(tPoll);tPoll=setInterval(async()=>{
   if(!KS||KS.remote||!KS.guichet){clearInterval(tPoll);tPoll=null;return}
   if(KS.step!=='grid'&&KS.step!=='qr'||document.hidden)return;
   const q=KS.q,id=moId(KS.d,KS.g);try{const f=await col(q).doc(id).get();if(f.exists&&!MOT[q+id]){const d={id,...f.data()},i=S[q].findIndex(x=>x.id===id);i<0?S[q].push(d):S[q][i]=d;delete MOW[q+id];if(KS&&(KS.step==='grid'||KS.step==='qr'))kRender()}}catch(e){}},5000)}
-async function tOpen(){
-  const P0=kPl(),P=P0.map(p=>({id:p.id,label:kFirst(p,P0)}));
-  if(KS.guichet)EXT.guichetFermer(KS.guichet.cle);
-  const cle=await EXT.guichetOuvrir({q:KS.q,date:KS.d,groupe:KS.g,ctx:KS.q==='hooper'?(kW('hooper').ctx||'Match'):null,joueurs:P});
-  if(!cle){toast('Accès téléphone impossible : la base n’a pas encore le module (voir le guide LISEZMOI)');kRender();return}
-  KS.guichet={cle,q:KS.q,d:KS.d,g:KS.g,url:location.origin+location.pathname+'#q='+cle};KS.step='qr';kRender();tPollStart()}
+/* une clé par questionnaire, par catégorie et par jour, gardée dans le carnet : rouvrir le QR code redonne le même lien,
+   sinon celui déjà envoyé dans un groupe ne marcherait plus. env = lien envoyé : il reste ouvert quand on quitte le mode joueur. */
+const gRef=(q,g)=>col('guichets').doc(q+'_'+String(g).replace(/[^A-Za-z0-9]/g,''));
+const gUrl=cle=>location.origin+location.pathname+'#q='+cle;
+async function gKey(q,g,env){
+  const d=today(),P0=players(g),joueurs=P0.map(p=>({id:p.id,label:kFirst(p,P0)}));
+  try{
+    const f=await gRef(q,g).get(),o=f.exists?f.data():null;
+    if(o?.date===d){const i=await EXT.guichetInfos(o.cle);if(i===undefined)throw 0;
+      if(i){if(env&&!o.env)await gRef(q,g).set({...o,env:true});
+        const k=L=>L.map(x=>x.id+x.label).sort().join('|');return{...o,q,g,d,url:gUrl(o.cle),old:k(i.joueurs||[])!==k(joueurs)}}}
+  }catch(e){toast('Pas de réseau : réessaie dans un instant');return null}
+  const ctx=q==='hooper'?(moWork('hooper',moId(d,g),moDef('hooper')).ctx||'Match'):null,cle=await EXT.guichetOuvrir({q,date:d,groupe:g,ctx,joueurs});
+  if(!cle){toast('Accès téléphone impossible : la base n’a pas encore le module (voir le guide LISEZMOI)');return null}
+  const o={cle,date:d,ctx,env:!!env};
+  try{await gRef(q,g).set(o)}catch(e){EXT.guichetFermer(cle);toast('Pas de réseau : réessaie dans un instant');return null}
+  return{...o,q,g,d,url:gUrl(cle)}}
+/* en quittant le mode joueur : on ferme l'accès, sauf si le lien a été envoyé (même depuis un autre appareil) */
+async function gLeave(k){try{const f=await gRef(k.q,k.g).get();if(f.exists&&f.data().cle===k.cle&&f.data().env)return}catch(e){return}EXT.guichetFermer(k.cle)}
+async function tOpen(){const s=KS,k=await gKey(s.q,s.g);if(KS!==s)return;if(!k){kRender();return}
+  if(s.guichet&&s.guichet.cle!==k.cle)gLeave(s.guichet);
+  s.guichet=k;s.step='qr';kRender();tPollStart()}
 function tQR(){const g=KS.guichet,qr=qrcode(0,'M');qr.addData(g.url);qr.make();
   const w=kW(KS.q),P=kPl(),n=P.filter(p=>kDone(KS.q,w.entries[p.id])).length,qi=KQ.find(x=>x[0]===KS.q);
   return kPg({cl:'k-qrp',kic:[`<span>${esc(KS.g)} · ${esc(qi[2])}</span>`,kDay()],t:'Scanne avec ton téléphone',sz:'m',s:'Ouvre l’appareil photo, vise le carré, puis touche ton prénom.',
     bd:`<div class="k-qr-img">${qr.createSvgTag({cellSize:8,margin:4,alt:'QR code du questionnaire',scalable:true})}</div><p class="k-qr-n"><b>${n}/${P.length}</b> ont répondu · accès ouvert jusqu’à minuit</p><p class="k-qr-url">${esc(g.url)}</p>`,
-    ft:'<button class="pri" data-k="qrback">Revenir aux prénoms</button><button class="k-admin" data-k="qrclose">Fermer l’accès</button>'})}
+    ft:'<button class="pri" data-k="qrback">Revenir aux prénoms</button><button class="k-admin" data-k="qrsend">Envoyer dans un groupe</button><button class="k-admin" data-k="qrclose">Fermer l’accès</button>'})}
+/* ---------- QR CODE À ENVOYER : une image par questionnaire du jour, avec le lien ---------- */
+const qxT=(q,ctx)=>q==='hooper'?(ctx==='Entraînement'?'Avant l’entraînement':'Avant-match'):q==='rpe'?'Note de séance':'Météo du jour';
+const qxDay=d=>pd(d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const qxOk=()=>!!(EXT&&db&&typeof qrcode==='function');
+let QX=null,qxG='';
+async function qxDraw(k){
+  const c=document.createElement('canvas'),W=1080,H=1350,M=64,g=c.getContext('2d'),SY='Syne,"Arial Black",sans-serif',DM='"DM Sans",Arial,sans-serif';c.width=W;c.height=H;
+  try{await Promise.all(['800 100px Syne','700 40px Syne','500 30px "DM Sans"','700 30px "DM Sans"'].map(f=>document.fonts.load(f)))}catch(e){}
+  g.fillStyle='#07152b';g.fillRect(0,0,W,H);const bg=await cvBg();if(bg)g.drawImage(bg,0,0,W,H);
+  const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgba(7,21,43,.66)');gr.addColorStop(.5,'rgba(7,21,43,.6)');gr.addColorStop(1,'rgba(5,14,30,.95)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  g.fillStyle='#fff';g.font=`700 30px ${DM}`;g.fillText(k.g,M,84);g.textAlign='right';g.fillText(capF(qxDay(k.d)),W-M,84);g.textAlign='left';
+  g.fillStyle='rgba(255,255,255,.55)';g.fillRect(M,108,W-2*M,2);
+  const t=qxT(k.q,k.ctx).toUpperCase();let z=104;do{z-=2;g.font=`800 ${z}px ${SY}`}while(g.measureText(t).width>W-2*M&&z>30);
+  g.fillStyle='#fff';g.fillText(t,M-2,238);g.fillStyle='#e0303a';g.fillRect(M,270,96,8);
+  const qr=qrcode(0,'M');qr.addData(k.url);qr.make();const n=qr.getModuleCount(),u=Math.floor(780/(n+8)),B=u*(n+8),x0=Math.round((W-B)/2),y0=318;
+  g.fillStyle='#fff';g.fillRect(x0,y0,B,B);g.fillStyle='#000';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))g.fillRect(x0+(x+4)*u,y0+(y+4)*u,u,u);
+  g.textAlign='center';g.fillStyle='#fff';g.font=`700 40px ${SY}`;g.fillText('Scanne, puis touche ton prénom',W/2,y0+B+84);
+  g.font=`500 32px ${DM}`;g.fillText('Sur ton téléphone, touche plutôt le lien du message.',W/2,y0+B+138);g.fillStyle='#d5deeb';g.fillText('Réponse possible jusqu’à minuit.',W/2,y0+B+184);
+  return new Promise(ok=>c.toBlob(ok,'image/png'))}
+const qxMsg=k=>`${kQn(k.q)[1]} ${qxT(k.q,k.ctx)} · ${k.g} · ${qxDay(k.d)}\nTouche le lien, choisis ton prénom et réponds avant minuit :\n${k.url}`;
+const qxFree=()=>{if(QX?.src)URL.revokeObjectURL(QX.src);QX=null};
+function qxList(){qxFree();const L=GROUPES.filter(g=>players(g).length);if(!L.includes(qxG))qxG=L[0]||'';
+  $('#qxB').innerHTML=`<p style="margin:4px 0 0">Choisis le questionnaire d’aujourd’hui. Tu obtiens une image et un lien à envoyer à tes joueurs.</p>
+<div class="chips" role="group" aria-label="Catégorie"${L.length<2?' hidden':''}>${L.map(g=>`<button type="button" data-qxg="${esc(g)}" aria-pressed="${g===qxG}">${esc(g)}</button>`).join('')}</div>
+<div class="hsl">${KQ.map(([q,ic])=>`<button type="button" class="lig" data-qx="${q}"><span class="lic" aria-hidden="true">${ic}</span><span><b>${esc(qxT(q,q==='hooper'?moAll(q).find(x=>x.id===moId(today(),qxG))?.ctx:null))}</b><small>${esc(qxG)}, ouvert jusqu’à minuit</small></span>${CHV}</button>`).join('')}</div>
+<div class="acts"><button type="button" class="ghost" data-dx>Annuler</button></div>`}
+let qxN=0;
+async function qxShow(q,g){qxFree();qxG=g;const me_=++qxN,B=$('#qxB');B.innerHTML='<p class="mut" role="status">Préparation du QR code…</p>';
+  const k=await gKey(q,g,true),live=()=>me_===qxN&&$('#qxDlg').open;if(!live())return;if(!k){qxList();return}
+  const blob=await qxDraw(k);if(!live())return;if(!blob){toast('Image impossible à créer');qxList();return}
+  const name=`qr-${{meteo:'meteo',rpe:'rpe',hooper:'avant-match'}[q]}-${String(g).replace(/[^\w]/g,'')}-${k.d}.png`,file=new File([blob],name,{type:'image/png'});
+  let sh=false;try{sh=!!navigator.canShare?.({files:[file]})}catch(e){}
+  QX={k,file,src:URL.createObjectURL(blob)};
+  B.innerHTML=`<img class="qx-im" src="${QX.src}" alt="QR code du questionnaire ${esc(qxT(q,k.ctx))}, ${esc(g)}">
+<p style="margin:10px 0 0">Envoie aussi le lien : un joueur ne peut pas scanner l’image affichée sur son propre téléphone.</p>
+${k.old?'<p class="mo-warn" style="margin:10px 0 0">Tes joueurs ont changé depuis la création de ce lien. Pour les mettre à jour, ferme l’accès puis recrée le QR code.</p>':''}
+<div class="acts">${sh?'<button type="button" class="pri" data-qxa="share">Envoyer l’image</button>':''}<button type="button"${sh?'':' class="pri"'} data-qxa="save">Enregistrer l’image</button><button type="button" data-qxa="copy">Copier le lien</button></div>
+<div class="acts"><button type="button" class="ghost" data-qxa="list">Autre questionnaire</button><button type="button" class="ghost danger" data-qxa="close">Fermer l’accès</button><button type="button" class="ghost" data-dx>Terminé</button></div>`}
+const qxOpen=g=>{if(!GROUPES.some(x=>players(x).length)){toast('Ajoute d’abord des joueurs dans cette catégorie');return}qxG=g;qxList();$('#qxDlg').showModal()};
+$('#moQx').onclick=()=>qxOpen($('#moG').value);
+$('#qxDlg').addEventListener('close',()=>{qxN++;qxFree()});
+$('#qxB').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if(D.qxg){qxG=D.qxg;qxList();$('#qxB [aria-pressed=true]').focus();return}
+  if(D.qx){qxShow(D.qx,qxG);return}
+  if(!D.qxa||!QX)return;const{k,file,src}=QX;
+  if(D.qxa==='list'){qxN++;qxList();return}
+  if(D.qxa==='share'){try{await navigator.share({files:[file],text:qxMsg(k)})}catch(x){if(x?.name!=='AbortError')toast('Envoi impossible : enregistre l’image')}return}
+  if(D.qxa==='save'){const a=document.createElement('a');a.href=src;a.download=file.name;document.body.append(a);a.click();a.remove();toast('Image enregistrée');return}
+  if(D.qxa==='copy'){try{await navigator.clipboard.writeText(qxMsg(k));toast('Message et lien copiés')}catch(x){prompt('Copie ce lien :',k.url)}return}
+  if(D.qxa==='close'){await EXT.guichetFermer(k.cle);if(KS?.guichet?.cle===k.cle){KS.guichet=null;KS.step='grid';kRender()}toast('Accès fermé : ce lien ne marche plus');qxN++;qxList()}});
 /* ---------- QUESTIONNAIRE SUR LE TÉLÉPHONE DU JOUEUR (#q=<clé>, sans connexion, guichet.sql) ---------- */
 const qDone=q=>q==='meteo'?{c:'_'}:q==='rpe'?{rpe:0}:{som:1,fat:1,jam:1,str:1,pret:1};
 let qPoll=null;
@@ -1987,6 +2066,7 @@ $('#kiosk').addEventListener('click',async e=>{const b=e.target.closest('[data-k
   if(a==='set'){KS.step='adm';kRender();return}
   if(a==='tel'){b.disabled=true;await tOpen();return}
   if(a==='qrshow'){KS.step='qr';kRender();return}
+  if(a==='qrsend'){const{q,g}=KS.guichet;$('#qxDlg').showModal();qxShow(q,g);return}
   if(a==='qrback'){KS.step='grid';kRender();return}
   if(a==='qrclose'){if(KS.guichet)EXT.guichetFermer(KS.guichet.cle);KS.guichet=null;clearInterval(tPoll);tPoll=null;KS.step='grid';kRender();toast('Accès téléphone fermé');return}
   if(a==='fixg'){KS.fix=true;KS.step='grid';kRender();return}
@@ -2322,10 +2402,11 @@ $('#jPhoto').addEventListener('change',async e=>{const f=e.target.files[0];e.tar
 $('#jPhotoX').onclick=()=>{jPhoto=null;showJAv()};$('#jPhB').onclick=()=>$('#jPhoto').click();
 const jTab=t=>{$$('[data-jt]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.jt===t)));$('#jOne').hidden=t!=='one';$('#jAll').hidden=t!=='all'};
 $('#jTabs').addEventListener('click',e=>{const t=e.target.dataset.jt;if(t)jTab(t)});
+const jPreP=()=>{$('#jPre').placeholder=kBase($('#jNom').value)||'Ex. Lucas'};$('#jNom').addEventListener('input',jPreP);
 const jMut=()=>{$('#jMutW').hidden=!$('#jLic').value};$('#jLic').addEventListener('change',jMut);
 /* ouvre la fenêtre : id = joueur à modifier, sinon ajout (tab 'one' ou 'all') */
 function jOpen(id,tab='one'){const j=S.joueurs.find(x=>x.id===id),g=jCatV();jEdit=j?id:null;jPhoto=okPhoto(j?.photo)?j.photo:null;
-  $('#jNom').value=j?.nom||'';$('#jPoste').value=j?.poste||'';$('#jAnnee').value=j?.annee||'';$('#jLic').value=j?.lic||'';$('#jMutD').value=j?.mutD||'';if(j||g)$('#jGroupe').value=j?j.groupe:g;if(g)$('#bkG').value=g;jMut();
+  $('#jNom').value=j?.nom||'';$('#jPre').value=j?.pre||'';jPreP();$('#jPoste').value=j?.poste||'';$('#jAnnee').value=j?.annee||'';$('#jLic').value=j?.lic||'';$('#jMutD').value=j?.mutD||'';if(j||g)$('#jGroupe').value=j?j.groupe:g;if(g)$('#bkG').value=g;jMut();
   $('#jFormT').textContent=j?'Modifier '+j.nom:'Ajouter un joueur';$('#jTabs').hidden=!!j;$('#jErr').textContent=$('#bkErr').textContent='';jTab(j?'one':tab);showJAv();
   const d=$('#jDlg');if(!d.open)d.showModal();if(!j)$(tab==='all'?'#bkL':'#jNom').focus()}
 $('#jNew').onclick=()=>jOpen();
@@ -2335,7 +2416,7 @@ $('#jF').addEventListener('submit',async e=>{e.preventDefault();const er=$('#jEr
   if(!nom){er.textContent='Indique le prénom du joueur.';$('#jNom').focus();return}
   if(!g){er.textContent='Choisis d’abord tes catégories dans Paramètres.';return}
   const o={nom,groupe:g,poste:$('#jPoste').value,annee:+$('#jAnnee').value||null};if($('#jLic').value){o.lic=$('#jLic').value;if($('#jMutD').value)o.mutD=$('#jMutD').value}
-  if(jPhoto)o.photo=jPhoto;
+  if(jPhoto)o.photo=jPhoto;if($('#jPre').value.trim())o.pre=$('#jPre').value.trim();
   const prev=S.joueurs.find(j=>j.id===jEdit);if(prev?.ex)o.ex=true;const id=jEdit||uid(),b=$('#jSave');b.disabled=true;
   const ok=await save('joueurs',id,o);b.disabled=false;if(!ok){er.textContent='L’enregistrement a échoué. Vérifie ta connexion, puis réessaie.';return}
   toast(jEdit?'Joueur modifié':'Joueur ajouté');$('#jDlg').close();if(jCatV()&&jCatV()!==g)jCatSet(g);
@@ -2699,7 +2780,8 @@ function kqRender(){const d=today(),L=kqGs(),P=players(kqg);
   $('#kqG').hidden=L.length<2;$('#kqG').innerHTML=L.map(g=>`<button type="button" data-kqg="${esc(g)}" aria-pressed="${g===kqg}">${esc(g)}</button>`).join('');
   $('#kqL').innerHTML=KQ.map(([q,ic,l])=>{const e=moAll(q).find(x=>x.id===moId(d,kqg))?.entries||{},n=P.filter(j=>kDone(q,e[j.id])).length;
     return`<button type="button" class="lig" data-kq="${q}|${esc(d)}|${esc(kqg)}"><span class="lic" aria-hidden="true">${ic}</span><span><b>${esc(l)}</b><small>${n?`${n} sur ${P.length} ${n>1?'ont':'a'} répondu`:'Aucune réponse aujourd’hui'}</small></span>${CHV}</button>`}).join('')}
-$('#hKq').onclick=()=>{const L=kqGs();if(!L.length)return;kqg=[...dayItems(today()).map(i=>i.g),$('#moG').value,L[0]].find(g=>L.includes(g));kqRender();$('#kqDlg').showModal()};
+$('#kqQx').onclick=()=>{$('#kqDlg').close();qxOpen(kqg)};
+$('#hKq').onclick=()=>{$('#kqQx').hidden=!qxOk();const L=kqGs();if(!L.length)return;kqg=[...dayItems(today()).map(i=>i.g),$('#moG').value,L[0]].find(g=>L.includes(g));kqRender();$('#kqDlg').showModal()};
 $('#kqG').addEventListener('click',e=>{const b=e.target.closest('[data-kqg]');if(!b)return;kqg=b.dataset.kqg;kqRender();$('#kqG [aria-pressed=true]').focus()});
 const mGo=id=>{if(!S.matchs.some(m=>m.id===id))return;if(mT)flushM();MID=id;localStorage.setItem('co-mid',id);loadMD(true);renderMatch();plMid=id;localStorage.setItem('co-pl',id);renderPlan()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-kq],[data-mgo],[data-mfrom]');if(!b)return;
@@ -2802,6 +2884,9 @@ addEventListener('pagehide',()=>{if(mT)flushM()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mT)flushM()});
 
 /* ---------- CONVOCATION (Match → Convocation) ---------- */
+/* noms du message de convocation : initiale finale retirée, sauf si deux joueurs ont le même prénom */
+const cvBase=n=>String(n).trim().replace(/\s+\p{L}{1,2}\.?$/u,'').trim()||String(n).trim();
+const cvFirst=(j,P)=>{const f=cvBase(j.nom);return P.filter(p=>cvBase(p.nom).toLowerCase()===f.toLowerCase()).length>1?j.nom:f};
 const cvEvent=()=>MD?.ev?S.events.find(e=>e.id===MD.ev):S.events.find(e=>e.date===MD?.date&&e.groupe===MD?.groupe&&['Match','Plateau','Tournoi'].includes(e.type));
 function cvPrefill(){if(!MD)return;MD.cv=MD.cv&&typeof MD.cv==='object'?MD.cv:{};
   if(MD.cv.tenue==null){const prev=S.matchs.filter(m=>m.groupe===MD.groupe&&m.id!==MD.id&&m.cv?.tenue).sort((a,b)=>b.date.localeCompare(a.date))[0];if(prev)MD.cv.tenue=prev.cv.tenue}}
@@ -2812,7 +2897,7 @@ function cvText(){
   L.push(`📍 ${MD.lieu||''}${ev?.lieu?' · '+ev.lieu:''}`);
   if(cv.rdvH||cv.rdvL)L.push(`⏰ Rendez-vous${cv.rdvH?' à '+cv.rdvH.replace(':','h'):''}${cv.rdvL?' · '+cv.rdvL:''}`);
   if(cv.tenue)L.push(`🎽 Tenue : ${cv.tenue}`);
-  L.push('',`👥 Convoqués (${P.length}) : ${P.map(j=>kFirst(j,G)).sort((a,b)=>a.localeCompare(b,'fr')).join(', ')}`);
+  L.push('',`👥 Convoqués (${P.length}) : ${P.map(j=>cvFirst(j,G)).sort((a,b)=>a.localeCompare(b,'fr')).join(', ')}`);
   if(cv.msg)L.push('',`💬 ${cv.msg}`);
   L.push('','Merci de prévenir le coach en cas d’absence.');
   return L.join('\n');
@@ -3344,7 +3429,7 @@ function route(){const[v0,qs]=location.hash.slice(1).split('?');let v=v0;if(!VIE
   if(v==='ardoise'||v==='conception')akRender();if(v==='effectif')renderJ();
   if(v==='mabiblio'&&(xKeep||qs==='n')){if(qs)history.replaceState(null,'','#mabiblio');if(xKeep){xKeep=false;$('#xDlg').showModal()}else xOpen()}
   if(v==='calendrier'&&qs==='n'){history.replaceState(null,'','#calendrier');eOpen()}}
-addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+addEventListener('hashchange',()=>{if(EXT&&(KS?.remote||/^#q=[0-9a-f]{32}$/.test(location.hash))){location.reload();return}route();scrollTo(0,0)});
 if(!location.hash){try{const t=localStorage.getItem('carnet-tab');if(t&&VIEWS.includes(t))history.replaceState(null,'','#'+t)}catch(e){}}
 loadDraftForm();rerender();route();
 
@@ -3377,7 +3462,7 @@ async function initDb(){
   if(!d||!u)return false;
   try{me=await u.id();OWN=(await u.isOwner())??false}catch(e){}
   if(!me)return false;
-  db=d;$('#role').textContent=OWN?(EXT?'Responsable':'Propriétaire'):(EXT?'Éducateur':'Éducateur invité');return true;
+  db=d;$('#moQx').hidden=!qxOk();$('#role').textContent=OWN?(EXT?'Responsable':'Propriétaire'):(EXT?'Éducateur':'Éducateur invité');return true;
 }
 async function boot(){
   if(EXT&&/^#q=[0-9a-f]{32}$/.test(location.hash)){qOpen(location.hash.slice(3));return}
