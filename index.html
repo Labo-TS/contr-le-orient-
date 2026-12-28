@@ -700,6 +700,26 @@ body.kiosk-on{overflow:hidden}
 .bl-evd p>span:last-child{white-space:nowrap}.bl-evd i{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:3px;font:700 0.75rem "DM Sans",sans-serif;font-style:normal;color:#fff;margin-left:2px}
 .bl-evd i.e{background:#eef1f5;color:#9aa4b4}
 @media screen and (max-width:900px){.ev-grid{grid-template-columns:1fr}.bl-ev{grid-template-columns:1fr}.bl-evd{column-count:1}}
+/* fiche RPE à envoyer (jour, semaine, mois, cycle) */
+.fi-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;text-align:center}
+.fi .bl-hd{padding:20px 34px 16px}.fi .bl-hd .s{letter-spacing:0.05em;text-transform:none;font-size:0.9375rem;opacity:1}
+.fi .bl-kpi{grid-template-columns:repeat(4,1fr)}.fi .bl-kpi small.fi-av{display:block;margin:5px 0 0;font:500 0.75rem "DM Sans",sans-serif;color:#6a7484;white-space:normal}
+.fi .bl-kpi span{letter-spacing:0.05em}
+.fi-ch{display:flex;height:92px;margin-top:18px;border-bottom:1px solid #9aa4b4}
+.fi-ch>div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px}
+.fi-ch i{display:block;width:62%;max-width:24px}.fi-ch i:first-of-type{border-radius:4px 4px 0 0}
+.fi-ch b{font:700 0.75rem/1.2 "DM Sans",sans-serif;color:#16202e;white-space:nowrap}
+.fi-ax{display:flex}.fi-ax span{flex:1 1 0;min-width:0;text-align:center;font-size:0.6875rem;color:#6a7484;padding-top:4px;white-space:nowrap}
+.fi-ho{display:flex;flex-wrap:wrap;gap:4px 18px}.fi-ho b{color:#0d2a4c}
+.fi-cl{display:flex;align-items:center;gap:7px;justify-content:flex-end}.fi-cl u{display:block;height:8px;border-radius:0 3px 3px 0;background:#1f5fa8;text-decoration:none}.fi-cl span{flex:0 0 70px;height:8px}.fi-cl b{min-width:42px}
+.fi-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 3px 0 7px}
+.fi-m{white-space:nowrap}
+.fi.lng td{padding-block:2px}.fi.lng .bl-sec{padding-top:9px}.fi.lng .fi-ch{height:64px}
+.fi-note{padding:8px 34px 0;margin:0;font-size:0.6875rem;color:#5b6576}.fi .bl-ft{padding:8px 34px 14px}
+@media screen and (max-width:900px){.bl-prev .fi .bl-kpi{grid-template-columns:1fr 1fr;margin-inline:16px}.bl-prev .fi .bl-kpi div:nth-child(odd){border-left:0}.bl-prev .fi .bl-sec,.bl-prev .fi-note,.bl-prev .fi .bl-hd,.bl-prev .fi .bl-ft{padding-inline:16px}.bl-prev .fi-cl span{display:none}.bl-prev .fi th{letter-spacing:0;text-transform:none}.bl-prev .fi th,.bl-prev .fi td{padding-inline:3px}.bl-prev .fi-cl{gap:0}.fi-tb{overflow-x:auto}}
+/* mesure hors écran avant l'impression, pour que la fiche tienne sur une page */
+#print.fi-mes{display:block;position:absolute;left:-9999px;top:0;width:186mm}
+@media print{#print .fi{font-size:0.8125rem;zoom:var(--fz,1)}#print .fi .bl-kpi{grid-template-columns:repeat(4,1fr)}#print .fi td,#print .fi th{font-size:0.75rem;padding:5px 6px}#print .fi th{padding-block:4px}#print .fi.lng td{padding-block:2px}#print .fi-tb{overflow:visible}}
 @page{size:A4;margin:10mm}
 /* effectif : seule la liste défile ; fiche à côté (ordinateur) ou en pleine page (téléphone) */
 #v-effectif{padding:0}
@@ -804,7 +824,7 @@ dialog .acts{margin-top:14px}
   #print svg{width:100%;max-width:16cm;height:auto;display:block;margin:6px 0}
   #print table{border-collapse:collapse;width:100%}#print td,#print th{border:1px solid #999;padding:3px 6px;font-size:10pt}
   #print tr{background:none!important}#print .mut{color:#555}
-  html,body{background:#fff!important}#print .bl-p2{break-before:page;padding-top:0}#print .bl-ev svg{width:230px;max-width:230px;height:auto;margin:0}#print .bl+.bl{break-before:page;margin-top:0}#print .bl-hd svg{width:54px;height:54px;max-width:none;margin:0}#print .bl{box-shadow:none;max-width:none;font-size:10.5pt}#print .bl td,#print .bl th{border:0;border-bottom:1px solid #e3e7ee;font-size:9.5pt}#print .bl th{border-bottom:1.5px solid #0d2a4c}#print .bl-kpi{grid-template-columns:repeat(5,1fr)}
+  html,body{background:#fff!important;padding:0!important;min-height:0!important}#print .bl-p2{break-before:page;padding-top:0}#print .bl-ev svg{width:230px;max-width:230px;height:auto;margin:0}#print .bl+.bl{break-before:page;margin-top:0}#print .bl-hd svg{width:54px;height:54px;max-width:none;margin:0}#print .bl{box-shadow:none;max-width:none;font-size:10.5pt}#print .bl td,#print .bl th{border:0;border-bottom:1px solid #e3e7ee;font-size:9.5pt}#print .bl th{border-bottom:1.5px solid #0d2a4c}#print .bl-kpi{grid-template-columns:repeat(5,1fr)}
   @page{margin:12mm}
 }
 </style>
@@ -901,7 +921,7 @@ dialog .acts{margin-top:14px}
 <div><label for="moG">Catégorie</label><select id="moG" class="gsel"></select></div>
 <div><label for="moD">Date</label><input type="date" id="moD"></div>
 </div>
-<div class="pb" style="padding-top:0"><div class="seg mo-tabs" role="tablist" aria-label="Questionnaires"><button role="tab" data-mot="meteo">Météo</button><button role="tab" data-mot="hooper">Hooper</button><button role="tab" data-mot="rpe">RPE</button><button role="tab" data-mot="bilan">Bilan</button></div></div></div>
+<div class="pb" style="padding-top:0"><div class="seg mo-tabs" role="tablist" aria-label="Questionnaires"><button role="tab" data-mot="meteo">Météo</button><button role="tab" data-mot="hooper">Hooper</button><button role="tab" data-mot="rpe">RPE</button><button role="tab" data-mot="bilan">Bilan</button><button role="tab" data-mot="fiche">Fiche à envoyer</button></div></div></div>
 
 <div data-mop="meteo">
 <div class="grid2">
@@ -929,6 +949,30 @@ dialog .acts{margin-top:14px}
 <p class="mut" style="margin:8px 0 0"><span class="dot" style="--c:#d23f38"></span>match, <span class="dot" style="--c:var(--pitch)"></span>entraînement</p></div></div>
 </div>
 </div></div>
+
+<div data-mop="fiche" hidden>
+<div class="grid2 bl-grid">
+<div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Période de la fiche</h3></div><div class="pb">
+<div class="seg" id="fiPer" role="group" aria-label="Période de la fiche"><button type="button" data-fip="jour">Jour</button><button type="button" data-fip="semaine">Semaine</button><button type="button" data-fip="mois">Mois</button><button type="button" data-fip="cycle">Cycle</button></div>
+<div class="fi-nav" id="fiNav"><button type="button" class="sm" data-fin="-1" aria-label="Période précédente">←</button><b id="fiLab" aria-live="polite"></b><button type="button" class="sm" data-fin="1" aria-label="Période suivante">→</button></div>
+<div id="fiCyc" hidden>
+<div id="fiCycSel"><label for="fiC" style="margin-top:12px">Cycle</label><select id="fiC"></select>
+<div class="acts" style="margin-top:8px"><button type="button" class="sm" id="fiNew">Nouveau cycle</button><button type="button" class="sm" id="fiEdit">Modifier</button><span id="fiDel"></span></div></div>
+<form id="fiForm" hidden>
+<label for="fiN" style="margin-top:12px">Nom du cycle</label><input id="fiN" maxlength="60" autocomplete="off" placeholder="Ex. Conservation">
+<div class="row" style="margin-top:10px"><div><label for="fiA">Du</label><input id="fiA" type="date"></div><div><label for="fiB">Au</label><input id="fiB" type="date"></div></div>
+<p class="err" id="fiEr" role="alert"></p>
+<div class="acts"><button class="pri" type="submit">Enregistrer le cycle</button><button type="button" id="fiX">Annuler</button></div></form>
+</div>
+<div id="fiWarn"></div>
+<div class="acts" style="margin-top:14px"><button type="button" class="pri" id="fiPrint">Enregistrer en PDF</button></div>
+<p class="mut" style="margin:10px 0 0">Dans la fenêtre qui s’ouvre, choisis « Enregistrer au format PDF », puis envoie le fichier. Seuls les prénoms apparaissent.</p>
+</div></div>
+</div>
+<div class="bl-prev" id="fiPrev" tabindex="0" role="region" aria-label="Aperçu de la fiche"></div>
+</div>
+</div>
 
 <div data-mop="bilan" hidden>
 <div class="panel"><div class="ph"><h3 aria-level="2" id="moBT">Bilan du groupe</h3><span class="mut">Touche un joueur pour ouvrir sa fiche</span></div><div id="moBTab"></div>
@@ -1432,7 +1476,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const CATS=['U6','U7','U8','U9','U10','U11','U12','U13','U14','U15','U16','U17','U18','Séniors'];
 let GROUPES=[...CATS];   // remplacé par les catégories de la session
 let META={},SESS=null,CODES=[],SESSIONS=[];
-const COLS=['joueurs','seances','exos','rpe','meteo','hooper','presences','events','tactiques','tests','matchs','identite','plans','bilans','evals'];
+const COLS=['joueurs','seances','exos','rpe','meteo','hooper','presences','events','tactiques','tests','matchs','identite','plans','bilans','evals','cycles'];
 const SHAREABLE={identite:'Identité de jeu',seances:'Séance',exos:'Exercice',tactiques:'Schéma tactique',events:'Événement'};
 const S={};COLS.forEach(c=>S[c]=[]);
 let SH=[];               // documents de la collection « partage »
@@ -1772,6 +1816,7 @@ function moRender(force){
       return`<tr><td style="white-space:nowrap">${ptag(j)}<b>${esc(j.nom)}</b></td><td><select data-rq="${esc(j.id)}" aria-label="RPE de ${esc(j.nom)}"><option value="">–</option>${RPEL.map((l,i)=>`<option value="${i}"${e.rpe===i?' selected':''}>${i}${l?', '+l:''}</option>`).join('')}</select></td><td><input data-rd="${esc(j.id)}" aria-label="Durée pour ${esc(j.nom)} (min)" type="number" min="0" max="300" inputmode="numeric" value="${e.dur??''}" placeholder="${esc(w.duree||'')}" style="width:90px"></td><td class="r num" data-rc="${esc(j.id)}">${e.rpe!=null?(rpeHasDur(w,e)?fr(rpeLoad(w,e),0):'—'):''}</td><td class="r num" data-r7="${esc(j.id)}">${e.rpe!=null?fr(rpe7(j.id,d),0):''}</td><td style="white-space:nowrap">${RPEI(e.rpe)}</td></tr>`}).join('')}</tbody></table></div><p class="mut" style="padding:0 14px 12px;margin:8px 0 0">Laisse « Durée » vide pour utiliser celle de la séance. Pour un match, note le temps de jeu du joueur.</p>`:none;
     rpeBars(g);rpeMissBox()}
   if(moTab==='bilan')moBilan(g,d,P);
+  if(moTab==='fiche')fiRender();
 }
 /* met à jour les charges sans reconstruire le tableau (la saisie en cours n'est pas perdue) */
 function rpeCells(){const g=$('#moG').value,d=$('#moD').value,w=moWork('rpe',moId(d,g),moDef('rpe'));
@@ -1851,6 +1896,114 @@ $('#v-rpe').addEventListener('change',e=>{const t=e.target,g=$('#moG').value,d=$
   if(t.dataset.rq){const id=moId(d,g),w=moWork('rpe',id,moDef('rpe'));moTouch('rpe',id,t.dataset.rq);const x=w.entries[t.dataset.rq]=w.entries[t.dataset.rq]||{};if(t.value==='')delete x.rpe;else x.rpe=+t.value;if(!Object.keys(x).length)delete w.entries[t.dataset.rq];moSave('rpe',id);moRender(true);return}
   if(t.id==='moRType'){const id=moId(d,g),w=moWork('rpe',id,moDef('rpe'));moTouchK('rpe',id,'type');w.type=t.value;moSave('rpe',id);return}
 });
+
+/* ---------- FICHE RPE À ENVOYER : jour, semaine, mois ou cycle, une page A4 ----------
+   Destinataire extérieur au groupe : prénoms seuls, des chiffres sans conseil.
+   Météo et Hooper n'apparaissent que s'il y a des réponses sur la période (jamais les raisons ni les notes). */
+let fiPer=localStorage.getItem('co-fi-per')||'semaine',fiCy='',fiEd=null;
+const fiAdd=(d,n)=>{const x=pd(d);x.setDate(x.getDate()+n);return ymd(x)};
+const fiMean=L=>L.length?L.reduce((a,b)=>a+b,0)/L.length:null;
+const fiLong=(d,y=true)=>pd(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',...(y?{year:'numeric'}:{})}).replace(/^1 /,'1er ');
+const fiSpan=(a,b)=>`du ${a.slice(0,7)===b.slice(0,7)?fiLong(a).split(' ')[0]:fiLong(a,a.slice(0,4)!==b.slice(0,4))} au ${fiLong(b)}`;
+const fiCycles=g=>S.cycles.filter(c=>c.groupe===g).sort((x,y)=>y.a.localeCompare(x.a));
+const fiHas=(r,ids)=>Object.entries(r.entries||{}).some(([k,e])=>ids.has(k)&&e?.rpe!=null);
+const fiIds=g=>new Set(players(g).map(j=>j.id));
+const fiDays=g=>{const ids=fiIds(g);return moAll('rpe').filter(r=>r.groupe===g&&fiHas(r,ids)).map(r=>r.date).sort()};
+/* bornes de la période, et de celle d'avant pour comparer (une période en cours se compare au même nombre de jours) */
+function fiRange(g,d){
+  const t=today();
+  if(fiPer==='jour'){const p=fiDays(g).filter(x=>x<d).pop();return{a:d,b:d,lab:capF(pd(d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})),prev:p&&{a:p,b:p,l:'le '+fiLong(p,false)}}}
+  if(fiPer==='semaine'){const a=fiAdd(d,-((pd(d).getDay()+6)%7)),b=fiAdd(a,6),n=t>=a&&t<b?di(t)-di(a):6;
+    return{a,b,lab:'Semaine '+fiSpan(a,b),prev:{a:fiAdd(a,-7),b:fiAdd(a,n-7),l:n<6?'la semaine d’avant, mêmes jours':'la semaine d’avant'}}}
+  if(fiPer==='mois'){const x=pd(d),a=ymd(new Date(x.getFullYear(),x.getMonth(),1)),b=ymd(new Date(x.getFullYear(),x.getMonth()+1,0)),pa=ymd(new Date(x.getFullYear(),x.getMonth()-1,1));
+    return{a,b,lab:capF(x.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})),prev:{a:pa,b:fiAdd(a,-1),l:'en '+pd(pa).toLocaleDateString('fr-FR',{month:'long'})}}}
+  const L=fiCycles(g),c=L.find(x=>x.id===fiCy)||L.find(x=>x.a<=d&&x.b>=d)||L[0];if(!c)return null;fiCy=c.id;
+  const p=L.find(x=>x.id!==c.id&&x.b<c.a);
+  return{a:c.a,b:c.b,c,lab:`${c.nom}, ${fiSpan(c.a,c.b)}`,prev:p&&{a:p.a,b:p.b,l:'au cycle «\u00a0'+p.nom+'\u00a0»'}};
+}
+/* chiffres du groupe et de chaque joueur entre deux dates */
+function fiStats(g,a,b){
+  const P=players(g),ids=new Set(P.map(j=>j.id)),inn=c=>moAll(c).filter(r=>r.groupe===g&&r.date>=a&&r.date<=b).sort((x,y)=>x.date.localeCompare(y.date));
+  const R=inn('rpe').filter(r=>fiHas(r,ids)),M=inn('meteo'),H=inn('hooper');
+  const rows=P.map(j=>{
+    const rs=R.filter(r=>r.entries[j.id]?.rpe!=null).map(r=>({r,e:r.entries[j.id],v:+r.entries[j.id].rpe,l:rpeLoad(r,r.entries[j.id]),ok:rpeHasDur(r,r.entries[j.id])}));
+    return{j,nom:kFirst(j,P),rs,moy:fiMean(rs.map(x=>x.v)),max:rs.length?Math.max(...rs.map(x=>x.v)):null,ch:rs.some(x=>x.ok)?rs.reduce((t,x)=>t+x.l,0):null,
+      me:M.map(m=>m.entries?.[j.id]?.c).filter(c=>METc(c)),ho:H.map(h=>h.entries?.[j.id]).filter(e=>hoIdx(e)!=null)}});
+  const rep=rows.filter(x=>x.rs.length),ch=rep.filter(x=>x.ch!=null),end=b<today()?b:today(),d0=fiDays(g)[0]||a,wk=Math.max(1,(di(end)-di(d0>a?d0:a)+1)/7);   // les semaines d'avant le tout premier RPE ne comptent pas
+  return{P,R,rows,rep,wk,moy:fiMean(rep.flatMap(x=>x.rs.map(y=>y.v))),ch:fiMean(ch.map(x=>x.ch)),
+    nE:R.filter(r=>r.type!=='Match').length,nM:R.filter(r=>r.type==='Match').length,dur:R.reduce((t,r)=>t+(+r.duree||0),0),
+    miss:R.filter(r=>P.some(j=>r.entries[j.id]?.rpe!=null&&!rpeHasDur(r,r.entries[j.id]))),
+    me:rows.flatMap(x=>x.me),ho:rows.flatMap(x=>x.ho)};
+}
+function fiChart(st,rg){
+  if(fiPer==='jour'){const n=[...Array(11)].map((_,v)=>st.rep.filter(x=>x.rs[0].v===v).length),mx=Math.max(1,...n);
+    return`<section class="bl-sec"><div class="bl-h">Répartition des notes<em>joueurs par note, de 0 à 10</em></div><div class="fi-ch" role="img" aria-label="${n.map((k,v)=>k?`note ${v} : ${pl_(k,'joueur')}`:'').filter(Boolean).join(', ')}">${n.map(k=>`<div>${k?`<b>${k}</b><i style="height:${k/mx*78}%;background:#1f5fa8"></i>`:''}</div>`).join('')}</div><div class="fi-ax">${n.map((_,v)=>`<span>${v}</span>`).join('')}</div></section>`}
+  if(st.ch==null)return'';
+  const wk=fiPer!=='semaine',B=[];
+  for(let d=wk?fiAdd(rg.a,-((pd(rg.a).getDay()+6)%7)):rg.a;d<=rg.b;d=fiAdd(d,wk?7:1)){const e=wk?fiAdd(d,6):d,x={d,e:0,m:0},who=new Set();
+    st.rows.forEach(w=>w.rs.forEach(y=>{if(y.r.date<d||y.r.date>e||!y.ok)return;who.add(w.j.id);x[y.r.type==='Match'?'m':'e']+=y.l}));
+    if(who.size){x.e/=who.size;x.m/=who.size}B.push(x)}
+  const mx=Math.max(1,...B.map(x=>x.e+x.m)),st_=Math.ceil(B.length/9),lab=x=>wk?pd(x.d<rg.a?rg.a:x.d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}).replace(/^1 /,'1er '):pd(x.d).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'});
+  const has=k=>B.some(x=>x[k]);
+  return`<section class="bl-sec"><div class="bl-h">Charge ${wk?'par semaine':'par jour'}<em>moyenne par joueur ayant répondu, en UA</em></div><div class="fi-ch" role="img" aria-label="${esc(B.filter(x=>x.e+x.m).map(x=>`${lab(x)} : ${fr(x.e+x.m,0)} UA`).join(', '))}">${B.map(x=>{const v=x.e+x.m;return`<div>${v?`${B.length<=12||v===mx?`<b>${fr(v,0)}</b>`:''}${x.m?`<i style="height:${x.m/mx*78}%;background:#b8202a"></i>`:''}${x.e?`<i style="height:${x.e/mx*78}%;background:#1f5fa8"></i>`:''}`:''}</div>`}).join('')}</div>
+<div class="fi-ax">${B.map((x,i)=>`<span>${i%st_?'':esc(lab(x))}</span>`).join('')}</div>${has('m')?`<div class="bl-leg">${has('e')?'<span><i style="background:#1f5fa8"></i>Entraînement</span>':''}<span><i style="background:#b8202a"></i>Match</span></div>`:''}</section>`;
+}
+function fiHTML(g,rg){
+  const st=fiStats(g,rg.a,rg.b),pv=rg.prev?fiStats(g,rg.prev.a,rg.prev.b):null,day=fiPer==='jour',long=fiPer==='mois'||fiPer==='cycle';
+  const cmp=pv&&pv.rep.length,per=x=>x.ch==null?null:long?x.ch/x.wk:x.ch,n=v=>v==null?'—':fr(v,0);
+  const L=st.rows.filter(x=>x.rs.length||x.me.length||x.ho.length).sort((x,y)=>(y.ch??-1)-(x.ch??-1)||(y.moy??-1)-(x.moy??-1)||x.nom.localeCompare(y.nom,'fr'));
+  if(!L.length)return null;
+  const hasR=st.rep.length>0,hasM=st.me.length>0,hasH=st.ho.length>0,mx=Math.max(1,...L.map(x=>x.ch||0)),av=v=>cmp&&v!=null?`<small class="fi-av">${v} ${esc(rg.prev.l)}</small>`:'';
+  const r0=st.R[0],ses=[st.nE?pl_(st.nE,'entraînement'):'',st.nM?pl_(st.nM,'match'):''].filter(Boolean).join(', ');
+  const kp=[[st.moy==null?'—':fr(st.moy,1),'/10','RPE moyen',av(pv?.moy==null?null:fr(pv.moy,1))],
+    [n(per(st)),'UA',long?'Charge par semaine':day?'Charge moyenne':'Charge de la semaine',av(pv&&per(pv)!=null?n(per(pv)):null)],
+    day?[st.dur||'—',st.dur?'min':'',r0?.type==='Match'?'Match':'Entraînement','']:[st.R.length,'',st.R.length>1?'Séances notées':'Séance notée',ses?`<small class="fi-av">${ses}</small>`:''],
+    [st.rep.length,'/'+st.P.length,'Joueurs ayant répondu','']];
+  const dot=(c,t)=>`<i class="fi-dot" style="background:${METc(c)[3]}"></i>${t}`,cnt=(A,c)=>A.filter(x=>x===c).length;
+  const mCell=A=>!A.length?'—':day?dot(A[0],METc(A[0])[1]):MET.filter(m=>cnt(A,m[0])).map(m=>dot(m[0],`<span title="${m[1]}">${cnt(A,m[0])}</span>`)).join('');
+  const hq=(k,l)=>`<span>${l} <b>${fr(fiMean(st.ho.map(e=>+e[k])),1)}</b>/5</span>`;
+  const HO=[['som','Sommeil'],['fat','Fatigue'],['jam','Jambes'],['str','Stress']];
+  return`<article class="bl fi${L.length>15?' lng':''}">
+<header class="bl-hd"><div><div class="t">FICHE RPE</div><div class="s"><b>${esc(g)}</b> · ${esc(rg.lab)}</div></div>${CO_SYM.replace('<svg ','<svg aria-hidden="true" ')}</header>
+${hasR?`<div class="bl-kpi">${kp.map(([v,u,l,x])=>`<div><b>${esc(v)}${u?`<small>${u}</small>`:''}</b><span>${l}</span>${x}</div>`).join('')}</div>${fiChart(st,rg)}`:''}
+${hasM?`<section class="bl-sec"><div class="bl-h">Météo du joueur<em>${pl_(st.me.length,'réponse')} avant séance</em></div><div class="bl-bar" style="gap:2px;background:none">${MET.map(m=>cnt(st.me,m[0])?`<i style="flex:${cnt(st.me,m[0])};background:${m[3]}"></i>`:'').join('')}</div><div class="bl-leg">${MET.filter(m=>cnt(st.me,m[0])).map(m=>`<span><i style="background:${m[3]}"></i>${m[1]} : <b>${cnt(st.me,m[0])}</b></span>`).join('')}</div></section>`:''}
+${hasH?`<section class="bl-sec"><div class="bl-h">Hooper<em>${pl_(st.ho.length,'questionnaire')}, plus c’est bas, mieux c’est</em></div><div class="fi-ho"><span>Indice moyen <b>${fr(fiMean(st.ho.map(hoIdx)),1)}</b>/20</span>${HO.map(([k,l])=>hq(k,l)).join('')}</div></section>`:''}
+<section class="bl-sec" style="break-inside:auto"><div class="bl-h">Joueurs<em>${st.ch!=null?'de la plus forte charge à la plus faible':hasR?'du RPE le plus haut au plus bas':'par ordre alphabétique'}</em></div><div class="fi-tb"><table><thead><tr><th>Joueur</th>${hasR?day?'<th class="r">RPE</th><th>Ressenti</th><th class="r">Durée</th>':'<th class="r">Séances</th><th class="r">RPE moyen</th><th class="r">RPE max</th>':''}${hasM?'<th>Météo</th>':''}${hasH?`<th class="r">Hooper</th>`:''}${hasR?`<th class="r">Charge (UA)</th>`:''}</tr></thead><tbody>
+${L.map(x=>{const q=x.rs[0];return`<tr><td><b>${esc(x.nom)}</b></td>${hasR?day?`<td class="r"><b>${q?q.v:'—'}</b></td><td>${q?esc(kRl(q.v)):''}</td><td class="r">${q?.ok?+(q.e.dur??q.r.duree)+' min':'—'}</td>`:`<td class="r">${x.rs.length}</td><td class="r"><b>${x.moy==null?'—':fr(x.moy,1)}</b></td><td class="r">${x.max??'—'}</td>`:''}${hasM?`<td class="fi-m">${mCell(x.me)}</td>`:''}${hasH?`<td class="r">${x.ho.length?fr(fiMean(x.ho.map(hoIdx)),1)+'/20':'—'}</td>`:''}${hasR?`<td><div class="fi-cl"><span>${x.ch?`<u style="width:${x.ch/mx*100}%"></u>`:''}</span><b class="r">${n(x.ch)}</b></div></td>`:''}</tr>`}).join('')}</tbody></table></div></section>
+<p class="fi-note">${hasR?`RPE : effort ressenti par le joueur, de 0 à 10. Charge = RPE × durée en minutes, en unités arbitraires (UA).${long&&st.ch!=null?' Dans le tableau, la charge est le total de la période.':''}${st.miss.length?` Durée manquante pour ${pl_(st.miss.length,'séance')} : charge non comptée.`:''}`:''}${hasH?' Hooper : somme de quatre réponses de 1 à 5 (4 à 20).':''}</p>
+<footer class="bl-ft"><span>Contrôle orienté</span><span>Joueurs mineurs · ne pas diffuser</span></footer>
+</article>`;
+}
+function fiRender(){
+  const g=$('#moG').value,d=$('#moD').value||today(),cy=fiPer==='cycle',C=fiCycles(g),rg=g?fiRange(g,d):null;
+  $$('[data-fip]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fip===fiPer)));
+  $('#fiNav').hidden=cy;$('#fiCyc').hidden=!cy;$('#fiLab').textContent=rg&&!cy?rg.lab:'';
+  if(cy){const f=fiEd!==null;$('#fiForm').hidden=!f;$('#fiCycSel').hidden=f;
+    $('#fiC').innerHTML=C.length?C.map(c=>`<option value="${esc(c.id)}"${c.id===fiCy?' selected':''}>${esc(c.nom)}, ${esc(fiSpan(c.a,c.b))}</option>`).join(''):'<option value="">Aucun cycle pour l’instant</option>';
+    $('#fiC').disabled=!C.length;$('#fiEdit').hidden=!C.length;setH($('#fiDel'),rg?.c?`<button type="button" class="sm" data-del="cycles|${esc(rg.c.id)}">Supprimer</button>`:'')}
+  const h=rg?fiHTML(g,rg):null,ms=h?fiStats(g,rg.a,rg.b).miss:[],last=rg&&!cy&&!fiStats(g,rg.a,rg.b).rep.length?fiDays(g).pop():null,
+    lastB=last?`<button type="button" class="sm" data-fil="${esc(last)}">Voir la dernière séance notée, ${esc(fmtD(last))}</button>`:'';
+  setH($('#fiWarn'),ms.length?`<div class="mo-warn">Durée à noter pour que la charge soit complète : ${ms.slice(-6).map(r=>`<button type="button" class="sm" data-fid="${esc(r.date)}">${esc(fmtD(r.date))}</button>`).join('')}</div>`:h&&last?`<div class="mo-warn">Aucun RPE noté sur cette période. ${lastB}</div>`:'');
+  $('#fiPrint').disabled=!h;
+  setH($('#fiPrev'),h||`<div class="empty">${cy&&!C.length?'Crée ton premier cycle : un nom, une date de début et une date de fin.':`Aucune réponse sur cette période.${last?`<br><br>${lastB}`:''}`}</div>`);
+}
+const fiForm=c=>{fiEd=c?c.id:'';const L=fiCycles($('#moG').value),a=L[0]&&!c?fiAdd(L.map(x=>x.b).sort().pop(),1):today();
+  $('#fiN').value=c?.nom||'';$('#fiA').value=c?.a||a;$('#fiB').value=c?.b||fiAdd(a,41);$('#fiEr').textContent='';fiRender();$('#fiN').focus()};
+$('#fiPer').addEventListener('click',e=>{const p=e.target.closest('[data-fip]')?.dataset.fip;if(!p)return;fiPer=p;fiEd=null;localStorage.setItem('co-fi-per',p);fiRender()});
+$('#fiNav').addEventListener('click',e=>{const k=+e.target.closest('[data-fin]')?.dataset.fin;if(!k)return;const g=$('#moG').value,d=$('#moD').value||today();let n;
+  if(fiPer==='jour'){const D=fiDays(g);n=k<0?D.filter(x=>x<d).pop():D.find(x=>x>d);if(!n){toast(k<0?'Pas de séance notée avant':'Pas de séance notée après');return}}
+  else if(fiPer==='semaine')n=fiAdd(d,7*k);else{const x=pd(d);n=ymd(new Date(x.getFullYear(),x.getMonth()+k,1))}
+  $('#moD').value=n;fiRender()});
+$('#fiC').onchange=()=>{fiCy=$('#fiC').value;fiRender()};
+$('#fiNew').onclick=()=>fiForm(null);$('#fiEdit').onclick=()=>{const c=S.cycles.find(x=>x.id===fiCy);if(c)fiForm(c)};$('#fiX').onclick=()=>{fiEd=null;fiRender()};
+$('#fiForm').addEventListener('submit',async e=>{e.preventDefault();const nom=$('#fiN').value.trim(),a=$('#fiA').value,b=$('#fiB').value,er=$('#fiEr'),g=$('#moG').value;
+  if(!nom){er.textContent='Donne un nom au cycle.';$('#fiN').focus();return}
+  if(!a||!b||b<a){er.textContent='La date de fin doit venir après la date de début.';$('#fiB').focus();return}
+  if(!g)return;const id=fiEd||uid();if(!await save('cycles',id,{nom,groupe:g,a,b}))return;fiEd=null;fiCy=id;toast('Cycle enregistré');fiRender()});
+$('#v-rpe').addEventListener('click',e=>{const b=e.target.closest('[data-fid],[data-fil]');if(!b)return;$('#moD').value=b.dataset.fid||b.dataset.fil;b.dataset.fid?moTabSet('rpe'):fiRender()});
+$('#fiPrint').onclick=()=>{const g=$('#moG').value,rg=fiRange(g,$('#moD').value||today()),h=rg&&fiHTML(g,rg);if(!h)return;const P=$('#print');P.innerHTML=h;
+  P.classList.add('fi-mes');const A=P.firstElementChild,k=Math.min(1,273/25.4*96*.98/A.offsetHeight);P.classList.remove('fi-mes');A.style.setProperty('--fz',k.toFixed(3));
+  const t=document.title;document.title=`Fiche RPE ${g} ${rg.lab}`.replace(/[\\/:*?"<>|]/g,' ');setTimeout(()=>{try{print()}catch(e){toast('Impression impossible ici : ouvre l’appli dans un navigateur')}document.title=t},50)};
 
 /* ---------- MODE JOUEUR (et mode admin protégé par le code de session) ---------- */
 const KQ=[['meteo','☀️','Météo du jour'],['rpe','💪','RPE post-séance'],['hooper','⚽','Avant-match']];
@@ -3380,6 +3533,7 @@ function rerender(c){
   exNote();if(!c||['joueurs','presences','meteo','hooper','rpe','matchs','tests','evals'].includes(c))renderJ();
   if(!c||c==='joueurs'){if(!tDirty)buildTestTable();moRender();renderTests()}
   if(c==='rpe'||c==='meteo'||c==='hooper')moRender();
+  if((!c||c==='cycles')&&moTab==='fiche')fiRender();
   if(location.hash.startsWith('#bilan')&&!blT)blRender();
   if(location.hash.startsWith('#eval')&&!evT&&(!c||c==='evals'||c==='joueurs'))evRender();
   if(location.hash.startsWith('#partage')&&c==='evals'&&!$('#grForm').contains(document.activeElement))grRender();
