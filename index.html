@@ -1939,7 +1939,7 @@ function fiStats(g,a,b){
     miss:R.filter(r=>P.some(j=>r.entries[j.id]?.rpe!=null&&!rpeHasDur(r,r.entries[j.id]))),
     me:rows.flatMap(x=>x.me),ho:rows.flatMap(x=>x.ho)};
 }
-/* alerte de charge à la fin de la semaine ou à la dernière séance notée, mêmes repères que le reste de l'appli : 7 derniers jours ÷ moyenne par semaine sur 28 jours.
+/* alerte de charge (fiches jour et semaine seulement : elle ne parle que des 7 derniers jours) à la fin de la semaine ou à la dernière séance notée, mêmes repères que le reste de l'appli : 7 derniers jours ÷ moyenne par semaine sur 28 jours.
    Rien si le joueur a moins de 3 semaines de RPE, ou s'il manque une durée (la charge serait fausse). */
 function fiAcwr(g,jid,end){
   const t=di(end),R=moAll('rpe').filter(r=>r.groupe===g&&di(r.date)<=t&&r.entries?.[jid]?.rpe!=null);
@@ -1968,8 +1968,8 @@ function fiHTML(g,rg){
   const cmp=pv&&pv.rep.length,per=x=>x.ch==null?null:long?x.ch/x.wk:x.ch,n=v=>v==null?'—':fr(v,0);
   const L=st.rows.filter(x=>x.rs.length||x.me.length||x.ho.length).sort((x,y)=>(y.ch??-1)-(x.ch??-1)||(y.moy??-1)-(x.moy??-1)||x.nom.localeCompare(y.nom,'fr'));
   if(!L.length)return null;
-  const fin=fiPer==='semaine'&&rg.b<today()?rg.b:st.R.length?st.R[st.R.length-1].date:rg.b,   // période en cours, mois ou cycle : dernière séance notée, sinon toute l'équipe passerait « trop basse » avant la séance du jour
-    AL=new Map(st.rep.map(x=>[x.j.id,fiAl(fiAcwr(g,x.j.id,fin))])),has=k=>[...AL.values()].includes(k);
+  const fin=fiPer==='semaine'&&rg.b<today()?rg.b:st.R.length?st.R[st.R.length-1].date:rg.b,   // semaine en cours : dernière séance notée, sinon toute l'équipe passerait « trop basse » avant la séance du jour
+    AL=new Map((long?[]:st.rep).map(x=>[x.j.id,fiAl(fiAcwr(g,x.j.id,fin))])),has=k=>[...AL.values()].includes(k);
   const hasR=st.rep.length>0,hasM=st.me.length>0,hasH=st.ho.length>0,mx=Math.max(1,...L.map(x=>x.ch||0)),av=v=>cmp&&v!=null?`<small class="fi-av">${v} ${esc(rg.prev.l)}</small>`:'';
   const r0=st.R[0],ses=[st.nE?pl_(st.nE,'entraînement'):'',st.nM?pl_(st.nM,'match'):''].filter(Boolean).join(', ');
   const kp=[[st.moy==null?'—':fr(st.moy,1),'/10','RPE moyen',av(pv?.moy==null?null:fr(pv.moy,1))],
