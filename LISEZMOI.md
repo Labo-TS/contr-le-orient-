@@ -87,7 +87,11 @@ Ce module permet aux joueurs de répondre à la météo, au RPE ou à l'avant-ma
 
 **Utilisation** : dans **Effectif → Monitoring → Mode joueur**, touche **Téléphones**. Un QR code s'affiche. Les joueurs le scannent avec l'appareil photo, touchent leur prénom et répondent. Ceux qui n'ont pas de téléphone répondent sur ta tablette en même temps.
 
-- L'accès s'arrête tout seul à minuit, ou quand tu touches **Fermer l'accès**.
+- L'accès s'arrête tout seul à minuit, quand tu touches **Fermer l'accès**, ou quand tu quittes le mode joueur (sauf si tu as envoyé le lien dans un groupe).
+- Les joueurs ne voient que les prénoms. Si deux joueurs ont le même, l'initiale du nom s'ajoute (« Lucas M. »). Écris le prénom en premier dans la fiche, ou remplis **Prénom affiché aux joueurs**.
+
+**Envoyer un questionnaire dans un groupe de discussion** : dans **Effectif → Monitoring**, touche **QR code** (sur téléphone, aussi depuis **Mode joueur** sur l'accueil). Choisis le questionnaire, puis envoie l'image et le lien. Le lien vaut pour le jour même, jusqu'à minuit : refais-en un à chaque séance.
+
 - Avec ce lien, un téléphone ne voit que la liste des prénoms et ne peut déposer que sa propre réponse.
 - Un joueur qui a déjà répondu ne peut plus changer sa réponse : c'est toi qui corriges avec **Corriger une réponse**.
 
