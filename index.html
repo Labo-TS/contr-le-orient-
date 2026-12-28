@@ -1907,15 +1907,21 @@ function tPollStart(){clearInterval(tPoll);tPoll=setInterval(async()=>{
   const q=KS.q,id=moId(KS.d,KS.g);try{const f=await col(q).doc(id).get();if(f.exists&&!MOT[q+id]){const d={id,...f.data()},i=S[q].findIndex(x=>x.id===id);i<0?S[q].push(d):S[q][i]=d;delete MOW[q+id];if(KS&&(KS.step==='grid'||KS.step==='qr'))kRender()}}catch(e){}},5000)}
 /* une clé par questionnaire, par catégorie et par jour, gardée dans le carnet : rouvrir le QR code redonne le même lien,
    sinon celui déjà envoyé dans un groupe ne marcherait plus. env = lien envoyé : il reste ouvert quand on quitte le mode joueur. */
-const gRef=(q,g)=>col('guichets').doc(q+'_'+String(g).replace(/[^A-Za-z0-9]/g,''));
+const gId=(q,g)=>q+'_'+String(g).replace(/[^A-Za-z0-9]/g,''),gRef=(q,g)=>col('guichets').doc(gId(q,g));
+const gList=g=>{const P=players(g);return P.map(p=>({id:p.id,label:kFirst(p,P)}))},gSig=L=>L.map(x=>x.id+x.label).sort().join('|');
+/* joueur ajouté, renommé ou changé de catégorie : les liens ouverts aujourd'hui reçoivent la nouvelle liste, sans changer d'adresse */
+let GU=[];const gSent={};
+function gSync(){if(!EXT?.guichetJoueurs||!db||KS?.remote)return;
+  GU.filter(o=>o.date===today()).forEach(async o=>{const q=o.id.split('_')[0],g=GROUPES.find(x=>gId(q,x)===o.id),L=g?gList(g):[],k=gSig(L);
+    if(!L.length||gSent[o.cle]===k)return;gSent[o.cle]=k;await EXT.guichetJoueurs(o.cle,L)})}
 const gUrl=cle=>location.origin+location.pathname+'#q='+cle;
 async function gKey(q,g,env){
-  const d=today(),P0=players(g),joueurs=P0.map(p=>({id:p.id,label:kFirst(p,P0)}));
+  const d=today(),joueurs=gList(g);
   try{
     const f=await gRef(q,g).get(),o=f.exists?f.data():null;
     if(o?.date===d){const i=await EXT.guichetInfos(o.cle);if(i===undefined)throw 0;
       if(i){if(env&&!o.env)await gRef(q,g).set({...o,env:true});
-        const k=L=>L.map(x=>x.id+x.label).sort().join('|');return{...o,q,g,d,url:gUrl(o.cle),old:k(i.joueurs||[])!==k(joueurs)}}}
+        const old=gSig(i.joueurs||[])!==gSig(joueurs)&&!await EXT.guichetJoueurs?.(o.cle,joueurs);return{...o,q,g,d,url:gUrl(o.cle),old}}}
   }catch(e){toast('Pas de réseau : réessaie dans un instant');return null}
   const ctx=q==='hooper'?(moWork('hooper',moId(d,g),moDef('hooper')).ctx||'Match'):null,cle=await EXT.guichetOuvrir({q,date:d,groupe:g,ctx,joueurs});
   if(!cle){toast('Accès téléphone impossible : la base n’a pas encore le module (voir le guide LISEZMOI)');return null}
@@ -1967,7 +1973,7 @@ async function qxShow(q,g){qxFree();qxG=g;const me_=++qxN,B=$('#qxB');B.innerHTM
   QX={k,file,src:URL.createObjectURL(blob)};
   B.innerHTML=`<img class="qx-im" src="${QX.src}" alt="QR code du questionnaire ${esc(qxT(q,k.ctx))}, ${esc(g)}">
 <p style="margin:10px 0 0">Envoie aussi le lien : un joueur ne peut pas scanner l’image affichée sur son propre téléphone.</p>
-${k.old?'<p class="mo-warn" style="margin:10px 0 0">Tes joueurs ont changé depuis la création de ce lien. Pour les mettre à jour, ferme l’accès puis recrée le QR code.</p>':''}
+${k.old?'<p class="mo-warn" style="margin:10px 0 0">Tes joueurs ont changé depuis la création de ce lien, et la liste n’a pas pu être mise à jour. Le joueur qui manque peut répondre sur ton appareil, dans le mode joueur.</p>':''}
 <div class="acts">${sh?'<button type="button" class="pri" data-qxa="share">Envoyer l’image</button>':''}<button type="button"${sh?'':' class="pri"'} data-qxa="save">Enregistrer l’image</button><button type="button" data-qxa="copy">Copier le lien</button></div>
 <div class="acts"><button type="button" class="ghost" data-qxa="list">Autre questionnaire</button><button type="button" class="ghost danger" data-qxa="close">Fermer l’accès</button><button type="button" class="ghost" data-dx>Terminé</button></div>`}
 const qxOpen=g=>{if(!GROUPES.some(x=>players(x).length)){toast('Ajoute d’abord des joueurs dans cette catégorie');return}qxG=g;qxList();$('#qxDlg').showModal()};
@@ -3486,7 +3492,8 @@ function startSync(){if(synced)return;synced=true;
   let got=0;const need=COLS.length+1;
   const done=snap=>{if(!snap.metadata?.fromCache&&$('#sync').className!=='ok'&&++got>=need){clearTimeout(timer);setSync('ok','Synchronisé')}};
   const fail=err=>{clearTimeout(timer);setSync('off','Synchronisation interrompue ('+(err?.code||'erreur')+')')};
-  COLS.forEach(c=>col(c).onSnapshot(snap=>{S[c]=snap.docs.map(x=>({id:x.id,...x.data()}));rerender(c);done(snap)},fail));
+  COLS.forEach(c=>col(c).onSnapshot(snap=>{S[c]=snap.docs.map(x=>({id:x.id,...x.data()}));rerender(c);if(c==='joueurs')gSync();done(snap)},fail));
+  if(EXT)col('guichets').onSnapshot(s=>{GU=s.docs.map(x=>({id:x.id,...x.data()}));gSync()},()=>{});
   db.collection('partage').onSnapshot(snap=>{SH=snap.docs.map(x=>({id:x.id,...x.data()}));rerender('partage');done(snap)},fail);
 }
 boot();

@@ -137,6 +137,10 @@
       catch (e) { console.error('guichet_ouvrir', e); return null }
     },
     async guichetFermer(cle) { try { const s = await sb(); await s.rpc('guichet_fermer', { p_cle: cle }) } catch (e) { console.error('guichet_fermer', e) } },
+    async guichetJoueurs(cle, joueurs) {   // liste à jour sur un lien déjà envoyé ; false = refusé, fermé ou guichet.sql pas à jour
+      try { const s = await sb(); const { data, error } = await s.rpc('guichet_joueurs', { p_cle: cle, p_joueurs: joueurs }); if (error) throw error; return data === true }
+      catch (e) { console.error('guichet_joueurs', e); return false }
+    },
     async guichetInfos(cle) {        // sans connexion ; null = fermé ou inconnu ; undefined = réseau
       try { const s = await sb(); const { data, error } = await s.rpc('guichet_infos', { p_cle: cle }); if (error) throw error; return data || null }
       catch (e) { console.error('guichet_infos', e); return undefined }

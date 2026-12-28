@@ -212,6 +212,19 @@ begin
   return k;
 end $$;
 
+-- mettre à jour la liste des joueurs d'un accès encore ouvert : le lien déjà envoyé ne change pas
+create or replace function public.guichet_joueurs(p_cle text, p_joueurs jsonb) returns boolean
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if auth.uid() is null or not public.is_member() then raise exception 'réservé aux éducateurs'; end if;
+  if jsonb_typeof(p_joueurs) is distinct from 'array' or jsonb_array_length(p_joueurs) not between 1 and 80 then raise exception 'liste de joueurs invalide'; end if;
+  update guichets set joueurs =
+         (select coalesce(jsonb_agg(jsonb_build_object('id', left(x->>'id',40), 'label', left(x->>'label',40))), '[]'::jsonb)
+            from jsonb_array_elements(p_joueurs) x where coalesce(x->>'id','') <> '')
+   where cle = p_cle and owner = auth.uid() and not ferme and expire > now();
+  return found;
+end $$;
+
 create or replace function public.guichet_fermer(p_cle text) returns void
 language sql security definer set search_path = public, pg_temp as
 $$ update guichets set ferme = true where cle = p_cle and owner = auth.uid() $$;
@@ -301,6 +314,8 @@ begin
 end $$;
 
 revoke execute on function public.guichet_ouvrir(text, date, text, text, jsonb) from public, anon;
+revoke execute on function public.guichet_joueurs(text, jsonb) from public, anon;
+grant  execute on function public.guichet_joueurs(text, jsonb) to authenticated;
 revoke execute on function public.guichet_fermer(text)                         from public, anon;
 revoke execute on function public.entree_ecrire(text, text, text, jsonb)        from public, anon;
 revoke execute on function public.reglages_ecrire(text, text, jsonb)            from public, anon;
