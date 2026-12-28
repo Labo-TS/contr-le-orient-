@@ -39,7 +39,7 @@ Compte environ 20 minutes la première fois.
    - laisse-le **Public** : c'est obligatoire pour GitHub Pages gratuit. Seul le code est public, aucune donnée ne s'y trouve ;
    - clique sur **Create repository**.
 2. Sur la page du dépôt, clique sur **uploading an existing file** (ou *Add file* → *Upload files*).
-   - Glisse **tous les fichiers de ce dossier**, `config.js` rempli compris : `index.html`, `config.js`, `supabase-adapter.js`, `logo.webp`, `bg.webp`, `icon-192.png`, `icon-512.png`, `manifest.webmanifest`. Tu peux aussi ajouter `supabase.sql` et ce guide.
+   - Glisse **tous les fichiers de ce dossier**, `config.js` rempli compris : `index.html`, `config.js`, `supabase-adapter.js`, `logo.webp`, `bg.webp`, le dossier `fonts` (les polices), `icon-192.png`, `icon-512.png`, `manifest.webmanifest`. Tu peux aussi ajouter `supabase.sql` et ce guide.
    - Clique sur **Commit changes**.
 3. Va dans **Settings** → **Pages** :
    - **Source** : *Deploy from a branch* ;
