@@ -103,7 +103,7 @@ Ce module permet aux joueurs de répondre à la météo, au RPE ou à l'avant-ma
 
 ## 8. Diaporama de causerie (PowerPoint)
 
-Dans **Match → Causerie**, le bouton **Télécharger en PowerPoint** fabrique le diaporama du match. Il contient le titre, la compo, tes textes et les schémas de l'ardoise que tu coches dans *Schémas du diaporama*.
+Dans **Match → Jour de match**, étape **Causerie**, le bouton **Télécharger en PowerPoint** fabrique le diaporama du match. Il contient le titre, la compo, tes textes et les schémas de l'ardoise que tu coches dans *Schémas du diaporama*.
 
 À faire **une fois** sur l'ordinateur qui projette :
 1. Installe les deux polices gratuites **Big Shoulders Display** (titres) et **Barlow** (texte). Le nom de l'adversaire est en **GRAMES**, ta police déjà installée (écrit sans accents, car GRAMES n'en a pas). Sur fonts.google.com, cherche chaque nom, clique sur *Get font*, puis *Download all*. Ouvre les fichiers `.ttf` et clique sur *Installer*. Sans elles, PowerPoint met une autre police.

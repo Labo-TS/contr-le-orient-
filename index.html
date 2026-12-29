@@ -409,6 +409,14 @@ dialog::backdrop{background:rgba(5,16,34,.6)}
 .rot button.t[aria-pressed=true]{background:var(--pc,var(--pitch));border-color:var(--pc,var(--pitch));color:var(--pt,#fff)}
 .rot th.c{text-align:center}
 .rot .ko{color:var(--red)}.rot .okc{color:var(--ok)}
+.mst{border-top:1px solid var(--line)}.mst:first-child{border-top:3px solid var(--head)}.mst:last-child{border-bottom:1px solid var(--line)}
+.mst{scroll-margin-top:56px}@media(min-width:900px){.mst{scroll-margin-top:116px}}.mst h2{margin:0;font:inherit;letter-spacing:0;text-transform:none}
+.mst h2 button{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:10px 0;border:0;background:none;color:inherit;text-align:left;justify-content:flex-start}
+.mst h2 .n{flex:none;display:grid;place-items:center;width:36px;height:36px;border:2px solid var(--inl);font:700 1rem "DM Sans",sans-serif;color:var(--head)}.mst.ok h2 .n{background:var(--sel);border-color:var(--sel);color:var(--selt)}.mst.ok h2 .n svg{width:20px;height:20px;margin:0}
+.mst h2 .tx{flex:1;min-width:0}.mst h2 b{display:block;font:800 1.2rem/1.3 Syne,"DM Sans",sans-serif;color:var(--head)}.mst h2 small{display:block;margin-top:2px;font:500 .9375rem/1.35 "DM Sans",sans-serif;color:var(--mut);white-space:normal}
+.mst h2 button>svg{flex:none;transition:transform .15s}.mst h2 [aria-expanded=true]>svg{transform:rotate(90deg)}
+.msb{padding:8px 0 30px}.msb .panel{margin-bottom:26px}.msn{margin-top:4px}
+@media(prefers-reduced-motion:reduce){.mst h2 button>svg{transition:none}}
 .mbarw{display:flex;align-items:center;gap:8px;width:170px}
 .mbarw .hbar{flex:none;max-width:120px}
 .st input{min-height:38px;padding:4px 6px;width:64px;text-align:center}
@@ -870,7 +878,7 @@ dialog .acts{margin-top:14px}
 <div class="ccen">
 <div class="panel"><div class="ph"><h3 aria-level="2"><a href="#calendrier">À la une</a></h3></div><div class="une-b" id="hUne"></div><div class="dots" id="hDots"></div></div>
 <div class="duo">
-<div class="panel"><div class="ph"><h3 aria-level="2">Prochain match</h3><a href="#convocation" class="mut">Préparer</a></div><div class="pb" id="hMatch"></div></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Prochain match</h3><a href="#match" class="mut" id="hMgo">Préparer</a></div><div class="pb" id="hMatch"></div></div>
 <div class="panel"><div class="ph"><h3 aria-level="2">Mes catégories</h3><a href="#effectif" class="mut">Effectif</a></div><div class="pb" id="hKpi"></div></div>
 </div>
 <div class="panel"><div class="ph"><h3 aria-level="2">Calendrier</h3><a href="#calendrier" class="mut">Mois complet</a></div><div class="pb"><div class="wk2" id="hCal"></div></div></div>
@@ -1151,8 +1159,18 @@ dialog .acts{margin-top:14px}
 </section>
 
 <!-- ============ JOUR DE MATCH ============ -->
-<section class="view" id="v-convocation">
+
+
+
+
+
+
+
+<section class="view" id="v-match">
 <div class="panel mbar" data-mb></div>
+<div id="mSteps">
+<section class="mst" data-ms="convocation"><h2><button type="button" data-mstep="convocation" aria-expanded="false" aria-controls="v-convocation"><span class="n" aria-hidden="true">1</span><span class="tx"><b>Convocation</b><small></small></span></button></h2>
+<div class="msb" id="v-convocation" hidden>
 <div class="grid2" data-mz>
 <div>
 <div class="panel"><div class="ph"><h3 aria-level="2">Rendez-vous</h3><span class="save-st" id="cvSt"></span></div><div class="pb">
@@ -1163,7 +1181,7 @@ dialog .acts{margin-top:14px}
 </div></div>
 <div class="panel"><div class="ph"><h3 aria-level="2">Joueurs convoqués</h3><span class="mut" id="cvN"></span></div><div class="pb"><div class="convc" id="cvList"></div>
 <div class="acts" style="margin-top:10px"><button class="sm" id="cvAll">Tout le groupe</button><button class="sm ghost" id="cvNone">Personne</button></div>
-<p class="mut" style="margin:10px 0 0"><span class="mstar" style="color:#f2c200">★</span> muté, <span class="mstar" style="color:#ff3b3b">★</span> muté hors période (à régler sur la fiche du joueur). Même liste que dans Rotations.</p></div></div>
+<p class="mut" style="margin:10px 0 0"><span class="mstar" style="color:#f2c200">★</span> muté, <span class="mstar" style="color:#ff3b3b">★</span> muté hors période (à régler sur la fiche du joueur). Les rotations reprennent cette liste.</p></div></div>
 </div>
 <div class="panel"><div class="ph"><h3 aria-level="2">Envoyer aux familles</h3></div><div class="pb">
 <canvas id="cvImg" width="1080" height="1350" class="cv-img" role="img" aria-label="Affiche de convocation"></canvas>
@@ -1171,9 +1189,35 @@ dialog .acts{margin-top:14px}
 <label style="margin-top:12px">Texte du message</label><pre id="cvTxt" class="cv-txt"></pre>
 </div></div>
 </div>
-</section>
-<section class="view" id="v-causerie">
-<div class="panel mbar" data-mb></div>
+<div class="acts msn"><button class="pri" data-mnext="plan">Étape suivante : plan de jeu</button></div>
+</div></section>
+<section class="mst" data-ms="plan"><h2><button type="button" data-mstep="plan" aria-expanded="false" aria-controls="v-plan"><span class="n" aria-hidden="true">2</span><span class="tx"><b>Plan de jeu</b><small></small></span></button></h2>
+<div class="msb" id="v-plan" hidden>
+<div class="grid2" id="plZ">
+<div>
+<div class="panel"><div class="ph"><h3 aria-level="2">L'adversaire</h3></div><div class="pb">
+<label for="plAs">Son système</label><input id="plAs" data-pl="a.sys" maxlength="40" placeholder="Ex. 1-2-3-2">
+<label for="plAf" style="margin-top:10px">Ses forces</label><textarea id="plAf" data-pl="a.forces"></textarea>
+<label for="plAw" style="margin-top:10px">Ses faiblesses</label><textarea id="plAw" data-pl="a.faib"></textarea>
+<label for="plAk" style="margin-top:10px">Points à surveiller</label><textarea id="plAk" data-pl="a.cles" placeholder="Ex. le n° 9 rapide dans la profondeur, les touches longues…"></textarea>
+</div></div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Rappel du projet de jeu</h3><a href="#projet" class="mut">Modifier</a></div><div class="pb" id="plRap"></div></div>
+</div>
+<div class="panel"><div class="ph"><h3 aria-level="2">Notre plan</h3><span class="save-st" id="plSt"></span></div><div class="pb">
+<label for="plNs">Notre système pour ce match</label><input id="plNs" data-pl="n.sys" maxlength="40">
+<label for="plNa" style="margin-top:10px">Avec le ballon</label><textarea id="plNa" data-pl="n.att"></textarea>
+<label for="plNd" style="margin-top:10px">Sans le ballon</label><textarea id="plNd" data-pl="n.def"></textarea>
+<label for="plNt" style="margin-top:10px">Transitions</label><textarea id="plNt" data-pl="n.tr"></textarea>
+<label for="plNc" style="margin-top:10px">Coups de pied arrêtés</label><textarea id="plNc" data-pl="n.cpa"></textarea>
+<label for="plSch" style="margin-top:10px">Schéma de l'ardoise tactique</label><select id="plSch" data-pl="sch"></select><div id="plMini"></div>
+<div class="acts" style="margin-top:12px"><button id="plToCz">Reprendre dans la causerie</button></div>
+<p class="mut" style="margin:6px 0 0">Remplit les cases vides de la causerie (avec et sans ballon, adversaire) avec ce plan.</p>
+</div></div>
+</div>
+<div class="acts msn"><button class="pri" data-mnext="causerie">Étape suivante : causerie</button></div>
+</div></section>
+<section class="mst" data-ms="causerie"><h2><button type="button" data-mstep="causerie" aria-expanded="false" aria-controls="v-causerie"><span class="n" aria-hidden="true">3</span><span class="tx"><b>Causerie</b><small></small></span></button></h2>
+<div class="msb" id="v-causerie" hidden>
 <div class="grid2" data-mz>
 <div class="panel"><div class="ph"><h3 aria-level="2">Composition de départ</h3><span class="mut" id="czSysL"></span></div><div class="pb">
 <div class="row" style="margin-bottom:12px"><div><label for="czSys">Système de jeu</label><input id="czSys" data-cz="sys" placeholder="Ex. 1-3-3-1"></div></div>
@@ -1192,29 +1236,25 @@ dialog .acts{margin-top:14px}
 <p class="mut" style="margin:0 0 10px">Coche les schémas de l’ardoise à montrer. Chaque séquence devient une diapo ; dans PowerPoint, les joueurs glissent d’une étape à l’autre (transition Morphose).</p>
 <div id="diaList"></div></div></div>
 </div>
-</section>
-
-<section class="view" id="v-rotations">
-<div class="panel mbar" data-mb></div>
+<div class="acts msn"><button class="pri" data-mnext="rotations">Étape suivante : rotations</button></div>
+</div></section>
+<section class="mst" data-ms="rotations"><h2><button type="button" data-mstep="rotations" aria-expanded="false" aria-controls="v-rotations"><span class="n" aria-hidden="true">4</span><span class="tx"><b>Rotations</b><small></small></span></button></h2>
+<div class="msb" id="v-rotations" hidden>
 <div data-mz>
-<div class="grid2">
-<div class="panel"><div class="ph"><h3 aria-level="2">Convocation</h3><span class="mut" id="rcN"></span></div><div class="pb"><div class="convc" id="rcList"></div>
-<div class="acts" style="margin-top:10px"><button class="sm" id="rcAll">Tout le groupe</button><button class="sm ghost" id="rcNone">Personne</button></div></div></div>
 <div class="panel"><div class="ph"><h3 aria-level="2">Format</h3><span class="save-st" id="roSt"></span></div><div class="pb">
 <div class="row"><div><label for="roNj">Joueurs sur le terrain</label><input id="roNj" type="number" min="1" max="11" inputmode="numeric"></div>
 <div><label for="roNp">Nombre de tranches</label><input id="roNp" type="number" min="1" max="12" inputmode="numeric"></div>
 <div><label for="roDp">Durée d'une tranche (min)</label><input id="roDp" type="number" min="1" max="60" inputmode="numeric"></div></div>
 <p class="mut" style="margin:10px 0 0" id="roTot"></p>
 </div></div>
-</div>
 <div class="panel"><div class="ph"><h3 aria-level="2">Plan de rotation</h3><div class="acts"><button class="sm pri" id="roAuto">Répartir automatiquement</button><button class="sm ghost" id="roClr">Vider</button></div></div>
 <div class="pb" style="padding-top:0"><p class="mut" style="margin:0 0 8px">Touche une case pour mettre le joueur sur le terrain pendant cette tranche. La 1re tranche = les titulaires de la causerie.</p><div id="roGrid"></div><p class="mut" id="roEq" style="margin:10px 0 0"></p></div></div>
 </div>
-</section>
-
-<section class="view" id="v-stats">
-<div class="panel mbar" data-mb></div>
-<div class="grid2" data-mz>
+<div class="acts msn"><button class="pri" data-mnext="score">Étape suivante : score et stats</button></div>
+</div></section>
+<section class="mst" data-ms="score"><h2><button type="button" data-mstep="score" aria-expanded="false" aria-controls="v-score"><span class="n" aria-hidden="true">5</span><span class="tx"><b>Score et stats</b><small></small></span></button></h2>
+<div class="msb" id="v-score" hidden>
+<div data-mz>
 <div>
 <div class="panel"><div class="ph"><h3 aria-level="2">Score final</h3><span class="save-st" id="stSt"></span></div><div class="pb">
 <div class="score"><div><label for="stN" id="stNL">Nous</label><input id="stN" type="number" min="0" inputmode="numeric"></div><span class="vs">–</span><div><label for="stE" id="stEL">Adversaire</label><input id="stE" type="number" min="0" inputmode="numeric"></div><span id="stRes"></span></div>
@@ -1222,8 +1262,12 @@ dialog .acts{margin-top:14px}
 <div class="panel"><div class="ph"><h3 aria-level="2">Feuille de stats</h3><button class="sm" id="stFill">Reprendre le temps de jeu des rotations</button></div><div id="stTab"></div>
 <div class="pb"><label for="stCom">Commentaire</label><textarea id="stCom" placeholder="Ex. Bonne première relance. À travailler : le repli à la perte."></textarea></div></div>
 </div>
-<div class="panel"><div class="ph"><h3 aria-level="2" id="ssT">Bilan de la saison</h3></div><div class="pb"><div class="kpis" id="ssK"></div></div><div id="ssTab"></div></div>
 </div>
+</div></section>
+</div>
+</section>
+<section class="view" id="v-stats">
+<div class="panel"><div class="ph"><h3 aria-level="2" id="ssT">Bilan de la saison</h3><select id="ssG" aria-label="Catégorie" style="width:auto"></select></div><div class="pb"><div class="kpis" id="ssK"></div></div><div id="ssTab"></div></div>
 </section>
 
 <!-- ============ IDENTITÉ DE JEU ============ -->
@@ -1262,31 +1306,7 @@ dialog .acts{margin-top:14px}
 <div class="pjph" id="pjPhases"></div>
 </section>
 
-<section class="view" id="v-plan">
-<p class="intro">Le plan de jeu adapte notre projet de jeu à un match précis : ce que fait l'adversaire, et comment on va jouer contre lui.</p>
-<div class="panel mbar"><select id="plSel" aria-label="Choisir le match"></select><a class="btn sm" href="#causerie">Créer un match</a><span class="save-st" id="plSt"></span><div class="msum" id="plSum"></div></div>
-<div class="grid2" id="plZ">
-<div>
-<div class="panel"><div class="ph"><h3 aria-level="2">L'adversaire</h3></div><div class="pb">
-<label for="plAs">Son système</label><input id="plAs" data-pl="a.sys" maxlength="40" placeholder="Ex. 1-2-3-2">
-<label for="plAf" style="margin-top:10px">Ses forces</label><textarea id="plAf" data-pl="a.forces"></textarea>
-<label for="plAw" style="margin-top:10px">Ses faiblesses</label><textarea id="plAw" data-pl="a.faib"></textarea>
-<label for="plAk" style="margin-top:10px">Points à surveiller</label><textarea id="plAk" data-pl="a.cles" placeholder="Ex. le n° 9 rapide dans la profondeur, les touches longues…"></textarea>
-</div></div>
-<div class="panel"><div class="ph"><h3 aria-level="2">Rappel du projet de jeu</h3><a href="#projet" class="mut">Modifier</a></div><div class="pb" id="plRap"></div></div>
-</div>
-<div class="panel"><div class="ph"><h3 aria-level="2">Notre plan</h3></div><div class="pb">
-<label for="plNs">Notre système pour ce match</label><input id="plNs" data-pl="n.sys" maxlength="40">
-<label for="plNa" style="margin-top:10px">Avec le ballon</label><textarea id="plNa" data-pl="n.att"></textarea>
-<label for="plNd" style="margin-top:10px">Sans le ballon</label><textarea id="plNd" data-pl="n.def"></textarea>
-<label for="plNt" style="margin-top:10px">Transitions</label><textarea id="plNt" data-pl="n.tr"></textarea>
-<label for="plNc" style="margin-top:10px">Coups de pied arrêtés</label><textarea id="plNc" data-pl="n.cpa"></textarea>
-<label for="plSch" style="margin-top:10px">Schéma de l'ardoise tactique</label><select id="plSch" data-pl="sch"></select><div id="plMini"></div>
-<div class="acts" style="margin-top:12px"><button id="plToCz">Reprendre dans la causerie</button></div>
-<p class="mut" style="margin:6px 0 0">Remplit les cases vides de la causerie (avec et sans ballon, adversaire) avec ce plan.</p>
-</div></div>
-</div>
-</section>
+
 
 <!-- ============ PARTAGE ============ -->
 <section class="view" id="v-partage">
@@ -2509,7 +2529,7 @@ function evRow(i,day){const tr=i.k==='ev'&&i.type==='Entraînement'&&i.groupe,cx
   const tx=`<b><span class="dot t-${esc(i.type)}"></span>${esc(T)}</b><small>${esc([day?'':H,T===i.type?'':i.k==='se'?'Séance':i.type,cx?'annulé':'',i.groupe,durTxt(i.duree),i.lieu].filter(Boolean).join(', '))}</small>`;
   const go=tr&&!i.se&&!cx?`<button class="sm go" data-evo="${id}">Créer la séance</button>`:i.k==='ev'&&isMatch(i.type)&&!m&&i.date>=today()?`<button class="sm go" data-mfrom="${id}">Créer la fiche</button>`:'';
   const mn=i.k==='se'?seMenu(i.se):menu('Autres actions pour '+T,`<button data-eedit="${id}">Modifier</button>${i.se?`<button data-sedit="${esc(i.se.id)}">Modifier la séance</button>`:''}${shareBtn('events',i.id)}<button class="danger" data-del="events|${id}">Supprimer</button>${i.serie?`<button class="danger" data-eser="${esc(i.serie)}|${esc(i.date)}">Supprimer la série à partir d’ici</button>`:''}`);
-  return`<div class="srow${cx?' cx':''}">${day?`<div class="jj">${esc(H||'Journée')}</div>`:jj(i.date)}${i.se?`<a class="t" href="#jour?id=${esc(i.se.id)}">${tx}</a>`:m?`<a class="t" href="#convocation" data-mgo="${esc(m.id)}">${tx}</a>`:`<div class="t">${tx}</div>`}${go}${mn}</div>`}
+  return`<div class="srow${cx?' cx':''}">${day?`<div class="jj">${esc(H||'Journée')}</div>`:jj(i.date)}${i.se?`<a class="t" href="#jour?id=${esc(i.se.id)}">${tx}</a>`:m?`<a class="t" href="#match" data-mgo="${esc(m.id)}">${tx}</a>`:`<div class="t">${tx}</div>`}${go}${mn}</div>`}
 $('#cGrid').addEventListener('click',e=>{const o=jWide()&&e.target.closest('[data-evo],[data-seo]');if(o){e.stopPropagation();o.dataset.seo?(location.hash='#jour?id='+o.dataset.seo):seOpenEv(o.dataset.evo);return}const c=e.target.closest('[data-day]');if(!c)return;calSel=calSel===c.dataset.day?null:c.dataset.day;renderCal();if(calSel&&!jWide())$('#cDayT').scrollIntoView({block:'center',behavior:'smooth'})});
 $('#cAll').onclick=()=>{calSel=null;renderCal()};
 $('#cPrev').onclick=()=>{calM.setMonth(calM.getMonth()-1);renderCal()};
@@ -2932,7 +2952,7 @@ function dayItems(d){
   return L.sort((a,b)=>String(a.h||'99').localeCompare(String(b.h||'99')));
 }
 const czOk=m=>['obj','att','def','mot'].some(k=>String(m?.cz?.[k]||'').trim()),rotOk=m=>(m?.rot||[]).some(r=>r?.length);
-const plOk=m=>{const p=S.plans.find(x=>x.id===m?.id);return!!p&&(Object.values(p.a||{}).some(Boolean)||Object.values(p.n||{}).some(Boolean)||!!p.sch)};
+const plOk=(m,w)=>{const p=w||S.plans.find(x=>x.id===m?.id);return!!p&&(Object.values(p.a||{}).some(Boolean)||Object.values(p.n||{}).some(Boolean)||!!p.sch)};
 /* étapes d'un rendez-vous : t = heure en minutes, end = fin du créneau, ok = fait, prep = à préparer avant */
 function daySteps(it,now){
   const{d,g}=it,q=`d=${d}&g=${encodeURIComponent(g)}`,H=it.h?toMin(it.h):null,at=n=>H==null?null:H+n,P=players(g),out=[];
@@ -2954,7 +2974,7 @@ function daySteps(it,now){
     quiz('hooper','Questionnaire d’avant-match',C.length?C:P,R==null?null:R+15,H??Infinity,pl_((C.length?C:P).length,'joueur')+' à interroger');
     out.push({t:at(-30),end:H??Infinity,ti:'Causerie',su:czOk(m)?'Prête':'À préparer',ok:H!=null&&now>=H,prep:!czOk(m),pre:true,b:czOk(m)?'Ouvrir la causerie':'Préparer la causerie',at:go('causerie')});
     out.push({t:H,end:H==null?Infinity:H+len,ti:'Coup d’envoi'+(adv?' contre '+adv:''),su:rotOk(m)?'Rotations prêtes':'Rotations à préparer',ok:(H!=null&&now>=H+len)||!!resOf(m),prep:!rotOk(m),b:'Ouvrir les rotations',at:go('rotations')});
-    out.push({t:at(len),end:Infinity,ti:'Score et stats',su:resOf(m)?`${m.sc.n} – ${m.sc.e}`:'À la fin du match',ok:!!resOf(m),b:'Noter le score',at:go('stats')});
+    out.push({t:at(len),end:Infinity,ti:'Score et stats',su:resOf(m)?`${m.sc.n} – ${m.sc.e}`:'À la fin du match',ok:!!resOf(m),b:'Noter le score',at:go('score')});
     quiz('rpe','Noter la fatigue (RPE)',C.length?C:P,at(len),Infinity,'Après le match');
   }else out.push({t:H,end:H==null?Infinity:H+(it.dur||60),ti:it.ev.titre,su:[it.type,it.g,it.lieu].filter(Boolean).join(', '),ok:H!=null&&now>=H+(it.dur||60),b:'Ouvrir',href:it.type==='Tests'?'#tests':'#calendrier'});
   return out;
@@ -2996,7 +3016,7 @@ function renderDay(){
   const ne=AF.find(i=>isMatch(i.type)),nd=S.matchs.filter(m=>m.date>td).sort((a,b)=>a.date.localeCompare(b.date))[0],NM=ne&&(!nd||ne.date<=nd.date)?{e:ne,m:mFor(ne)}:nd?{e:S.events.find(e=>e.id===nd.ev),m:nd}:null;
   if(NM){const{e,m}=NM,d=m?.date||e.date,near=di(d)-di(td)<7,dn=capF(pd(d).toLocaleDateString('fr-FR',near?{weekday:'long'}:{weekday:'long',day:'numeric',month:'long'})),hh=m?.heure||e?.heure||'';
     const pr=(ok,l,v)=>`<li><a href="#${v}" data-mgo="${esc(m.id)}"${ok?'':' class="af"'}>${ok?CHK:''}<span>${l}<span class="sr">${ok?' : prêt':' : à faire'}</span></span></a></li>`;
-    o+=`<section class="hs"><h2>${esc(dn)}, ${esc(advOf(m,e)||e?.titre||'match')}</h2><p>${esc([m?.groupe||e?.groupe,hh.replace(':','h'),e?.lieu||m?.lieu].filter(Boolean).join(', '))}</p>${m?`<ul class="prep">${pr(!!m.cv?.rdvH,'Convocation','convocation')}${pr(rotOk(m),'Rotations','rotations')}${pr(czOk(m),'Causerie','causerie')}${pr(plOk(m),'Plan de jeu','plan')}</ul>`:`<button data-mfrom="${esc(e.id)}" style="margin-top:12px">Créer la fiche du match</button>`}</section>`}
+    o+=`<section class="hs"><h2>${esc(dn)}, ${esc(advOf(m,e)||e?.titre||'match')}</h2><p>${esc([m?.groupe||e?.groupe,hh.replace(':','h'),e?.lieu||m?.lieu].filter(Boolean).join(', '))}</p>${m?`<ul class="prep">${pr(!!m.cv?.rdvH,'Convocation','convocation')}${pr(plOk(m),'Plan de jeu','plan')}${pr(czOk(m),'Causerie','causerie')}${pr(rotOk(m),'Rotations','rotations')}</ul>`:`<button data-mfrom="${esc(e.id)}" style="margin-top:12px">Créer la fiche du match</button>`}</section>`}
   const W=watchList();
   if(W.length)o+=`<section class="hs"><h2>À surveiller</h2><div class="hsl">${W.slice(0,4).map(w=>`<a class="lig" href="${jHref(w.j.id)}">${av(w.j)}<span><b>${esc(jn(w.j))}</b><small class="${w.lvl>2?'al':'wa'}">${esc(w.t)}</small></span>${CHV}</a>`).join('')}</div>${W.length>4?`<a class="more" href="#rpe">Voir les ${W.length} joueurs dans le monitoring</a>`:''}</section>`;
   const T=todoList().filter(t=>t.d!==td);
@@ -3020,11 +3040,11 @@ $('#kqQx').onclick=()=>{$('#kqDlg').close();qxOpen(kqg)};
 $('#hQx').onclick=()=>{const L=kqGs();qxOpen([...dayItems(today()).map(i=>i.g),L[0]].find(g=>L.includes(g)))};
 $('#hKq').onclick=()=>{$('#kqQx').hidden=!qxOk();const L=kqGs();if(!L.length)return;kqg=[...dayItems(today()).map(i=>i.g),$('#moG').value,L[0]].find(g=>L.includes(g));kqRender();$('#kqDlg').showModal()};
 $('#kqG').addEventListener('click',e=>{const b=e.target.closest('[data-kqg]');if(!b)return;kqg=b.dataset.kqg;kqRender();$('#kqG [aria-pressed=true]').focus()});
-const mGo=id=>{if(!S.matchs.some(m=>m.id===id))return;if(mT)flushM();MID=id;localStorage.setItem('co-mid',id);loadMD(true);renderMatch();plMid=id;localStorage.setItem('co-pl',id);renderPlan()};
+const mGo=id=>{if(!S.matchs.some(m=>m.id===id))return;if(mT)flushM();MID=id;localStorage.setItem('co-mid',id);loadMD(true);renderMatch()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-kq],[data-mgo],[data-mfrom]');if(!b)return;
   if(b.dataset.kq){const[q,d,...g]=b.dataset.kq.split('|');kStart(q,d,g.join('|'))}
   if(b.dataset.mgo)mGo(b.dataset.mgo);
-  if(b.dataset.mfrom){location.hash='#convocation';openMDlg(null);$('#mFrom').value=b.dataset.mfrom;$('#mFrom').onchange()}});
+  if(b.dataset.mfrom){const id=b.dataset.mfrom,go=()=>{openMDlg(null);$('#mFrom').value=id;$('#mFrom').onchange()};/* route() ferme les fenêtres : on ouvre après */if(location.hash.startsWith('#match'))go();else{addEventListener('hashchange',()=>setTimeout(go),{once:true});location.hash='#match'}}});
 function renderHome(){
   const td=di(today());
   renderDay();
@@ -3064,6 +3084,7 @@ function renderHome(){
   const nm=I.find(i=>['Match','Plateau','Tournoi'].includes(i.type));
   if(nm){const R=S.rpe.filter(r=>(!nm.groupe||r.groupe===nm.groupe)&&di(r.date)<=td).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5).reverse();
     const fm=R.map(r=>{const es=Object.values(r.entries||{}).filter(e=>e.rpe!=null),m=es.length?es.reduce((a,e)=>a+e.rpe,0)/es.length:0;return`<i style="background:${RPEC[Math.round(m)]}" title="${esc(fmtD(r.date))} : RPE ${fr(m)}"></i>`}).join('');
+    {const m=mFor(nm),l=$('#hMgo');delete l.dataset.mgo;delete l.dataset.mfrom;l.dataset[m?'mgo':'mfrom']=m?m.id:nm.id}
     $('#hMatch').innerHTML=`<div class="nm"><span class="crest">${esc(nm.groupe||'—')}</span><div><b>${esc(nm.titre)}</b><span class="mut">${esc(rel(nm.date))}${nm.heure?', '+esc(nm.heure.replace(':','h')):''}</span></div></div><div class="nm2"><small>Type</small><small>Lieu</small><b>${esc(nm.type)}</b><span>${esc(nm.lieu||'—')}</span><small style="grid-column:1/-1;margin-top:6px">Forme du groupe (RPE moyen des dernières séances)</small><div class="form" style="grid-column:1/-1">${fm||'<span class="mut">Pas encore de RPE saisi.</span>'}</div></div>`}
   else $('#hMatch').innerHTML='<p class="mut" style="margin:0">Aucun match, plateau ou tournoi à venir. <a href="#calendrier">En ajouter un</a></p>';
   // catégories
@@ -3112,7 +3133,7 @@ const minOf=(m,id)=>{const v=m.st?.[id]?.min;return v==null||v===''?rotMinOf(m,i
 const resOf=m=>{const n=m.sc?.n,e=m.sc?.e;if(n==null||e==null||n===''||e==='')return'';return +n>+e?'V':+n<+e?'D':'N'};
 const resB=m=>{const r=resOf(m);return r?`<span class="res ${r}" title="${{V:'Victoire',N:'Nul',D:'Défaite'}[r]}">${r}</span> <b class="num" style="font-size:22px">${esc(m.sc.n)} – ${esc(m.sc.e)}</b>`:''};
 const setSt=t=>$$('.save-st').forEach(e=>e.textContent=t);
-function touch(){mEditAt=Date.now();setSt('Modifications…');clearTimeout(mT);mT=setTimeout(flushM,700)}
+function touch(){mEditAt=Date.now();mStepsUp();setSt('Modifications…');clearTimeout(mT);mT=setTimeout(flushM,700)}
 async function flushM(){
   clearTimeout(mT);mT=null;if(!MD)return;
   const{id,...o}=MD;const mt=async()=>{const w=MD?.id===id?(({id:_,...x})=>x)(MD):o,ok=await save('matchs',id,w);setSt(ok?'Enregistré':'Non enregistré');return nsv('ma'+id,ok,mt)};await mt();
@@ -3370,15 +3391,30 @@ function renderMatch(){
       :`<div class="msum"><span class="mut">Crée ton premier match : tu y prépares la causerie, les rotations, puis tu notes les stats.</span></div>`);
   $$('[data-mb]').forEach(b=>{const a=document.activeElement;if(!(b.contains(a)&&a.matches('select')))b.innerHTML=bar});
   $$('[data-mz]').forEach(z=>z.hidden=!MD);
-  if(!MD)return;
+  mStepsUp();renderPlan();renderSeason();if(!MD)return;
   // valeurs des champs (sans écraser celui en cours de saisie)
   const put=(sel,v)=>{const e=$(sel);if(e&&e!==document.activeElement)e.value=v??''};
   $$('[data-cz]').forEach(e=>{if(e!==document.activeElement)e.value=MD.cz[e.dataset.cz]||''});
   put('#roNj',MD.nj);put('#roNp',MD.np);put('#roDp',MD.dp);
   put('#stN',MD.sc.n);put('#stE',MD.sc.e);put('#stCom',MD.cz.bilan);
   $('#stNL').textContent=MD.groupe||'Nous';$('#stEL').textContent=MD.adv||'Adversaire';
-  renderCv();renderCz();renderRot();if(!$('#stTab').contains(document.activeElement))renderSt();renderStChk();renderSeason();
+  renderCv();renderCz();renderRot();if(!$('#stTab').contains(document.activeElement))renderSt();renderStChk();
 }
+/* ---------- UNE PAGE PAR MATCH : cinq étapes, une seule ouverte à la fois ---------- */
+const MSTEPS=['convocation','plan','causerie','rotations','score'];let mStep='';
+function mStepSt(k){const m=MD,n=m.conv.length,past=m.date<today();
+  if(k==='convocation')return[!!m.cv?.rdvH&&n>0,`${n} joueur${n>1?'s convoqués':' convoqué'}, `+(m.cv?.rdvH?'rendez-vous à '+m.cv.rdvH.replace(':','h'):'heure de rendez-vous à donner')];
+  if(k==='plan'){const p=idWork('plans',m.id,plNew),ok=plOk(m,p);return[ok,ok?(p.n?.sys?'Prêt, système '+p.n.sys:'Prêt'):'À écrire']}
+  if(k==='causerie')return[czOk(m),czOk(m)?'Prête':'À écrire'];
+  if(k==='rotations'){const f=Array.from({length:+m.np||0},(_,i)=>(m.rot[i]||[]).filter(id=>m.conv.includes(id)).length===+m.nj),c=f.filter(Boolean).length;return[f.length>0&&c===f.length,!rotOk(m)?'À préparer':c===f.length?'Prêtes, toutes les tranches sont complètes':`${c} tranche${c>1?'s':''} complète${c>1?'s':''} sur ${f.length}`]}
+  return[!!resOf(m),resOf(m)?`${m.sc.n} – ${m.sc.e}`:past?'Score à noter':'Après le match']}
+function mStepDef(){return resOf(MD)||MD.date<today()?'score':MSTEPS.find(k=>!mStepSt(k)[0])||'convocation'}
+function mStepsUp(){$('#mSteps').hidden=!MD;if(!MD)return;
+  $$('.mst').forEach((x,i)=>{const k=x.dataset.ms,[ok,t]=mStepSt(k),o=k===mStep,b=x.querySelector('[data-mstep]');x.classList.toggle('ok',ok);b.setAttribute('aria-expanded',String(o));
+    const n=b.querySelector('.n'),h=ok?CHK:String(i+1);if(n._h!==h){n._h=h;n.innerHTML=h}b.querySelector('small').textContent=t;if(!b.querySelector(':scope>svg'))b.insertAdjacentHTML('beforeend',CHV);x.querySelector('.msb').hidden=!o})}
+function mStepGo(k){mStep=k;mStepsUp();if(location.hash.startsWith('#match'))history.replaceState(null,'','#match'+(k?'?e='+k:''));
+  if(k){const y=$(`.mst[data-ms=${k}]`);y.scrollIntoView({block:'start'});y.querySelector('[data-mstep]').focus({preventScroll:true})}}
+$('#mSteps').addEventListener('click',e=>{const b=e.target.closest('[data-mstep]'),n=e.target.closest('[data-mnext]');if(n)mStepGo(n.dataset.mnext);else if(b)mStepGo(mStep===b.dataset.mstep?'':b.dataset.mstep)});
 function pitchHTML(){
   const T=(MD.rot[0]||[]).map(mJ).filter(Boolean);
   if(!T.length)return'<div class="empty">Aucun titulaire choisi : remplis la 1re tranche dans <a href="#rotations">Rotations</a>.</div>';
@@ -3435,8 +3471,7 @@ document.addEventListener('input',e=>{const k=e.target.dataset?.cz;if(!k||!MD)re
 
 function renderRot(){
   const G=players(MD.groupe).sort(byPos);
-  $('#rcList').innerHTML=G.length?G.map(j=>`<button data-cv="${esc(j.id)}" aria-pressed="${MD.conv.includes(j.id)}" style="${pVars(j)}">${ptag(j)}<span class="cn">${esc(jn(j))}</span>${mutStar(j)}</button>`).join(''):`<div class="empty">Aucun joueur en ${esc(MD.groupe)}. Ajoute-les dans <a href="#effectif">Joueurs</a>.</div>`;
-  const P=convP(),n=P.length;$('#rcN').textContent=n+' convoqué'+(n>1?'s':'');
+  const P=convP(),n=P.length;
   const tot=MD.np*MD.dp;
   $('#roTot').textContent=n?`Match de ${tot} min. ${MD.nj} joueurs × ${tot} min = ${MD.nj*tot} min de jeu à partager entre ${n} joueurs, soit environ ${fr(Math.min(tot,MD.nj*tot/n),0)} min chacun.`:'Convoque des joueurs pour préparer les rotations.';
   if(!n){$('#roGrid').innerHTML='<div class="empty">Personne n’est convoqué.</div>';$('#roEq').textContent='';return}
@@ -3445,11 +3480,6 @@ function renderRot(){
   const M=P.map(j=>rotMinOf(MD,j.id)),mx=Math.max(...M),mn=Math.min(...M),zero=P.filter((j,i)=>!M[i]);
   $('#roEq').innerHTML=M.some(Boolean)?`Temps de jeu : de ${mn} à ${mx} min (écart ${mx-mn} min).${zero.length?` <span class="dn">Sans temps de jeu : ${zero.map(j=>esc(jn(j))).join(', ')}.</span>`:''}`:'';
 }
-$('#rcList').addEventListener('click',e=>{const b=e.target.closest('[data-cv]');if(!b||!MD)return;const id=b.dataset.cv;
-  if(MD.conv.includes(id)){MD.conv=MD.conv.filter(x=>x!==id);MD.rot=MD.rot.map(r=>r.filter(x=>x!==id))}else MD.conv.push(id);
-  touch();renderRot();renderCz();renderSt();renderStChk()});
-$('#rcAll').onclick=()=>{if(!MD)return;MD.conv=players(MD.groupe).map(j=>j.id);touch();renderMatch()};
-$('#rcNone').onclick=()=>{if(!MD)return;MD.conv=[];MD.rot=[];touch();renderMatch()};
 $('#roGrid').addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(!b||!MD)return;const[k,id]=b.dataset.rt.split('|');
   while(MD.rot.length<=k)MD.rot.push([]);const r=MD.rot[k];r.includes(id)?r.splice(r.indexOf(id),1):r.push(id);
   touch();renderRot();renderCz();if(!$('#stTab').contains(document.activeElement))renderSt()});
@@ -3489,8 +3519,10 @@ $('#stTab').addEventListener('input',e=>{const d=e.target.dataset.st;if(!d||!MD)
 $('#stFill').onclick=()=>{if(!MD)return;convP().forEach(j=>{MD.st[j.id]={...(MD.st[j.id]||{})};delete MD.st[j.id].min});touch();renderSt();renderSeason();toast('Temps de jeu repris des rotations')};
 ['#stN','#stE'].forEach((s,i)=>$(s).addEventListener('input',e=>{if(!MD)return;const v=e.target.value;MD.sc[i?'e':'n']=v===''?null:Math.max(0,Math.round(+v)||0);touch();renderStChk();renderSeason()}));
 $('#stCom').addEventListener('input',e=>{if(!MD)return;MD.cz.bilan=e.target.value.slice(0,4000);touch()});
+let ssg='';$('#ssG').onchange=e=>{ssg=e.target.value;renderSeason()};
 function renderSeason(){
-  const g=MD.groupe,M=S.matchs.map(m=>m.id===MD.id?MD:mNorm(m)).filter(m=>m.groupe===g),R=M.map(resOf).filter(Boolean);
+  const sg=$('#ssG');ssg=GROUPES.includes(ssg)?ssg:GROUPES.includes(MD?.groupe)?MD.groupe:GROUPES[0]||'';if(sg!==document.activeElement)sg.innerHTML=opts(GROUPES.map(g=>[g,g]));sg.value=ssg;
+  const g=ssg,M=S.matchs.map(m=>m.id===MD?.id?MD:mNorm(m)).filter(m=>m.groupe===g),R=M.map(resOf).filter(Boolean);
   const bp=M.reduce((t,m)=>t+(resOf(m)?+m.sc.n:0),0),bc=M.reduce((t,m)=>t+(resOf(m)?+m.sc.e:0),0);
   $('#ssT').textContent='Bilan de la saison, '+g;
   $('#ssK').innerHTML=[['Joués',R.length],['Victoires',R.filter(r=>r==='V').length],['Nuls',R.filter(r=>r==='N').length],['Défaites',R.filter(r=>r==='D').length],['Buts pour',bp],['Buts contre',bc]].map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
@@ -3499,7 +3531,7 @@ function renderSeason(){
 }
 // choix du match, création, modification
 let mEdit=null;
-document.addEventListener('change',e=>{if(!e.target.matches('[data-msel]'))return;if(mT)flushM();MID=e.target.value;localStorage.setItem('co-mid',MID);loadMD(true);renderMatch()});
+document.addEventListener('change',e=>{if(!e.target.matches('[data-msel]'))return;if(mT)flushM();MID=e.target.value;localStorage.setItem('co-mid',MID);loadMD(true);if(MD)mStep=mStepDef();renderMatch()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mnew],[data-medit]');if(!b)return;openMDlg(b.matches('[data-medit]')?MD:null)});
 function openMDlg(m){
   mEdit=m?m.id:null;$('#mDlgT').textContent=m?'Modifier le match':'Nouveau match';$('#mDlgE').textContent='';
@@ -3521,7 +3553,7 @@ $('#mDlg').addEventListener('close',async()=>{
   const id=uid(),ev=$('#mFrom').value,o={...f,...fmtDef(f.groupe),conv:players(f.groupe).map(j=>j.id),rot:[],cz:{},st:{},sc:{n:null,e:null}};if(ev)o.ev=ev;
   MID=id;localStorage.setItem('co-mid',id);
   mEditAt=Date.now();MD=mNorm({id,...o});
-  if(await save('matchs',id,o)){renderMatch();toast('Match créé : tous les joueurs du groupe sont convoqués')}
+  if(await save('matchs',id,o)){mStep=mStepDef();renderMatch();toast('Match créé : tous les joueurs du groupe sont convoqués')}
 });
 
 /* ---------- IDENTITÉ DE JEU : philosophie, projet de jeu, plan de jeu ---------- */
@@ -3582,14 +3614,11 @@ $('#v-projet').addEventListener('input',e=>{const k=e.target.dataset.pj;if(!k)re
 $('#pjStyle').addEventListener('click',e=>{const v=e.target.closest('[data-pjst]')?.dataset.pjst;if(!v)return;const o=idWork('identite','projet_'+pjKey,pjNew);o.style=Array.isArray(o.style)?o.style:[];o.style=o.style.includes(v)?o.style.filter(x=>x!==v):[...o.style,v];idQueue('identite','projet_'+pjKey,'#pjSt');renderProjet()});
 
 // --- Plan de jeu : un par match
-let plMid=localStorage.getItem('co-pl')||'';
+let plMid='';
 const plNew=()=>({a:{},n:{},sch:''});
-function plPick(){if(S.matchs.some(m=>m.id===plMid))return plMid;const td=today(),up=S.matchs.filter(m=>m.date>=td).sort((a,b)=>a.date.localeCompare(b.date))[0];return(up||S.matchs.slice().sort((a,b)=>b.date.localeCompare(a.date))[0])?.id||''}
 function renderPlan(){
-  plMid=plPick();const L=S.matchs.slice().sort((a,b)=>b.date.localeCompare(a.date)),m=S.matchs.find(x=>x.id===plMid);
-  if($('#plSel')!==document.activeElement)$('#plSel').innerHTML=L.length?L.map(x=>`<option value="${esc(x.id)}"${x.id===plMid?' selected':''}>${esc(fmtD(x.date))}, ${esc(x.groupe)}, ${esc(x.adv)}</option>`).join(''):'<option value="">Aucun match</option>';
-  $('#plZ').hidden=!m;
-  $('#plSum').innerHTML=m?`<b>${esc(m.groupe)} – ${esc(m.adv)}</b><span class="mut">${esc(pd(m.date).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))}${m.heure?', '+esc(m.heure.replace(':','h')):''}, ${esc(m.lieu||'')}</span>`:'<span class="mut">Crée d’abord le match dans Jour de match : le plan de jeu s’y rattache.</span>';
+  plMid=MD?.id||'';const m=S.matchs.find(x=>x.id===plMid);
+  $('#plZ').hidden=!m;mStepsUp();
   if(!m)return;
   const o=idWork('plans',plMid,plNew);o.a=o.a||{};o.n=o.n||{};
   idFill('[data-pl]:not(select)','pl',o);
@@ -3597,8 +3626,7 @@ function renderPlan(){
   const pj=S.identite.find(x=>x.id==='projet_'+m.groupe)||S.identite.find(x=>x.id==='projet_club');
   $('#plRap').innerHTML=pj?`<p class="mut" style="margin:0 0 8px">${pj.id==='projet_club'?'Projet du club':'Projet '+esc(m.groupe)}${pj.sys?', système '+esc(pj.sys):''}${(pj.style||[]).length?', '+pj.style.map(esc).join(', '):''}</p>${IDP.filter(([k])=>pj.p?.[k]).map(([k,l])=>`<b>${l}</b><ul style="margin:2px 0 8px;padding-left:20px">${String(pj.p[k]).split('\n').filter(s=>s.trim()).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`).join('')||'<p class="mut" style="margin:0">Aucun principe écrit.</p>'}`:'<p class="mut" style="margin:0">Aucun projet de jeu pour l’instant. <a href="#projet">Le rédiger</a></p>';
 }
-$('#plSel').onchange=e=>{plMid=e.target.value;localStorage.setItem('co-pl',plMid);renderPlan()};
-$('#v-plan').addEventListener('input',e=>{const k=e.target.dataset.pl;if(!k||!plMid)return;const o=idWork('plans',plMid,plNew);idSet(o,k,e.target.value.slice(0,4000));idQueue('plans',plMid,'#plSt');if(k==='sch')$('#plMini').innerHTML=e.target.value?tacMini(e.target.value):''});
+$('#v-plan').addEventListener('input',e=>{const k=e.target.dataset.pl;if(!k||!plMid)return;const o=idWork('plans',plMid,plNew);idSet(o,k,e.target.value.slice(0,4000));idQueue('plans',plMid,'#plSt');mStepsUp();if(k==='sch')$('#plMini').innerHTML=e.target.value?tacMini(e.target.value):''});
 $('#plToCz').onclick=async()=>{
   const m=S.matchs.find(x=>x.id===plMid);if(!m)return;const o=idWork('plans',plMid,plNew);
   const adv=[o.a?.sys?'Système : '+o.a.sys:'',o.a?.forces?'Forces : '+o.a.forces:'',o.a?.faib?'Faiblesses : '+o.a.faib:'',o.a?.cles?'À surveiller : '+o.a.cles:''].filter(Boolean).join('\n');
@@ -3633,11 +3661,11 @@ function rerender(c){
   if(!c||c==='plans'||c==='matchs'||c==='identite'||c==='tactiques')renderPlan();
   renderHome();
 }
-const TITLES={accueil:'Vue d’ensemble',calendrier:'Calendrier',effectif:'Joueurs',rpe:'Monitoring',presences:'Présences',tests:'Tests',eval:'Évaluations',bilan:'Bilan joueur',seances:'Séances',jour:'Séance du jour',mabiblio:'Ma bibliothèque',conception:'Ardoise d’entraînement',ardoise:'Ardoise tactique',philosophie:'Philosophie',projet:'Projet de jeu',plan:'Plan de jeu',convocation:'Convocation',causerie:'Causerie',rotations:'Rotations',stats:'Stats',partage:'Paramètres'};
+const TITLES={accueil:'Vue d’ensemble',calendrier:'Calendrier',effectif:'Joueurs',rpe:'Monitoring',presences:'Présences',tests:'Tests',eval:'Évaluations',bilan:'Bilan joueur',seances:'Séances',jour:'Séance du jour',mabiblio:'Ma bibliothèque',conception:'Ardoise d’entraînement',ardoise:'Ardoise tactique',philosophie:'Philosophie',projet:'Projet de jeu',match:'Jour de match',stats:'Bilan de la saison',partage:'Paramètres'};
 const GRPS=[['Accueil',['accueil','calendrier'],'acc','<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>'],
   ['Effectif',['effectif','presences','rpe','tests','eval','bilan'],'eff','<path d="M8 4 3 7l2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0z"/>'],
   ['Séances',['jour','seances','mabiblio','conception'],'sea','<path d="M10.6 4.5h2.8L18 19H6z"/><path d="M3 19.2h18M9 10h6M7.6 14.4h8.8"/>'],
-  ['Match',['convocation','plan','causerie','rotations','stats','ardoise'],'mat','<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M12 5v14M3 9h3v6H3M21 9h-3v6h3"/><circle cx="12" cy="12" r="2.4"/>'],
+  ['Match',['match','ardoise','stats'],'mat','<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M12 5v14M3 9h3v6H3M21 9h-3v6h3"/><circle cx="12" cy="12" r="2.4"/>'],
   ['Club',['philosophie','projet'],'clu','<path d="M12 3.5 19 6v5.5c0 4.4-2.9 7.4-7 9-4.1-1.6-7-4.6-7-9V6z"/>'],
   ['Paramètres',['partage'],'par','']];
 GRPS[5][3]=$('#gear svg').innerHTML;
@@ -3646,10 +3674,10 @@ $('#groups').innerHTML=GRPS.map(([n,vs,k,ic])=>`<div class="grp" data-k="${k}" d
 $('#meB').onclick=()=>{const p=$('#meP'),o=p.hidden;p.hidden=!o;$('#meB').setAttribute('aria-expanded',String(o))};
 document.addEventListener('click',e=>{if(!$('#meP').hidden&&!e.target.closest('#meP,#meB')){$('#meP').hidden=true;$('#meB').setAttribute('aria-expanded','false')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#meP').hidden){$('#meP').hidden=true;$('#meB').setAttribute('aria-expanded','false');$('#meB').focus()}});
-function route(){const[v0,qs]=location.hash.slice(1).split('?');let v=v0;if(!VIEWS.includes(v))v='accueil';
+function route(){{const o=location.hash.slice(1);if(MSTEPS.includes(o))history.replaceState(null,'','#match?e='+o)}const[v0,qs]=location.hash.slice(1).split('?');let v=v0;if(!VIEWS.includes(v))v='accueil';
   $$('dialog[open]').forEach(d=>d.close());const ed=v==='seances'&&qs==='n';if(v==='seances'){$('#sHome').hidden=ed;$('#sEd').hidden=!ed;if(ed){pkPlace();renderPick()}else renderSeances()}$('#vb').hidden=!ed;
   if(qs){const q=new URLSearchParams(qs),qd=q.get('d'),qg=q.get('g');if(v==='presences'){if(qd)$('#prD').value=qd;if(qg&&GROUPES.includes(qg))$('#prG').value=qg;prTab='appel';prRender()}if(v==='rpe'){const mj=S.joueurs.find(x=>x.id===q.get('j'));if(mj){$('#moG').value=mj.groupe;$('#moD').value=today();moTabSet('bilan');$('#moJ').value=mj.id;moFiche(mj.id,today());setTimeout(()=>$('#moFiche').scrollIntoView({block:'nearest'}),60)}else{if(qd)$('#moD').value=qd;if(qg&&GROUPES.includes(qg))$('#moG').value=qg;moTabSet('rpe')}}if(v==='jour'){const qi=q.get('id'),sx=S.seances.find(x=>x.id===qi);if(sx){$('#jrD').value=sx.date;jrId=sx.id}else if(qd)$('#jrD').value=qd;jrRender()}}
-  if(v==='eval'){const j=S.joueurs.find(x=>x.id===(qs&&new URLSearchParams(qs).get('j')));if(j){$('#evG').value=j.groupe;evJ=j.id}evRender()}if(v==='partage')grRender();
+  if(v==='eval'){const j=S.joueurs.find(x=>x.id===(qs&&new URLSearchParams(qs).get('j')));if(j){$('#evG').value=j.groupe;evJ=j.id}evRender()}if(v==='partage')grRender();if(v==='match'){const q=qs&&new URLSearchParams(qs).get('e');mStep=MSTEPS.includes(q)?q:MD?mStepDef():'';mStepsUp();if(q)setTimeout(()=>$(`.mst[data-ms=${q}]`)?.scrollIntoView({block:'start'}),0)}
   if(v==='bilan'){const qj=qs&&new URLSearchParams(qs).get('j');blRender();if(qj&&S.joueurs.some(j=>j.id===qj)){$('#blJ').value=qj;blRender()}}
   const G=GRPS.find(g=>g[1].includes(v));
   $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+(v==='conception'?'ardoise':v)));
