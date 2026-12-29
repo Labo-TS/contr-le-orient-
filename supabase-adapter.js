@@ -149,6 +149,23 @@
       try { const s = await sb(); const { data, error } = await s.rpc('guichet_repondre', { p_cle: cle, p_joueur: joueur, p_rep: rep }); if (error) throw error; return data || 'reseau' }
       catch (e) { console.error('guichet_repondre', e); return 'reseau' }
     },
+    /* lien fixe d'une catégorie. noLien = base sans la dernière version de guichet.sql */
+    async lienDuGroupe(groupe, neuf) {   // {cle, q, ctx, guichet} ; null = échec
+      try { const s = await sb(); const { data, error } = await s.rpc('lien_du_groupe', { p_groupe: groupe, p_neuf: !!neuf }); if (error) throw error; return data || null }
+      catch (e) { if (e?.code === 'PGRST202' || /could not find the function|does not exist/i.test(e?.message || '')) window.CO_EXT.noLien = true; console.error('lien_du_groupe', e); return null }
+    },
+    async lienPoser(groupe, guichet) {
+      try { const s = await sb(); const { data, error } = await s.rpc('lien_poser', { p_groupe: groupe, p_guichet: guichet || null }); if (error) throw error; return data === true }
+      catch (e) { console.error('lien_poser', e); return false }
+    },
+    async lienInfos(cle) {               // comme guichetInfos ; {attente:true} = rien à remplir
+      try { const s = await sb(); const { data, error } = await s.rpc('lien_infos', { p_lien: cle }); if (error) throw error; return data || null }
+      catch (e) { console.error('lien_infos', e); return undefined }
+    },
+    async lienRepondre(cle, q, date, joueur, rep) {   // réponses de guichetRepondre, plus 'change'
+      try { const s = await sb(); const { data, error } = await s.rpc('lien_repondre', { p_lien: cle, p_q: q, p_date: date, p_joueur: joueur, p_rep: rep }); if (error) throw error; return data || 'reseau' }
+      catch (e) { console.error('lien_repondre', e); return 'reseau' }
+    },
     async entreeEcrire(col, id, joueur, val) {  // une seule entrée d'un questionnaire de son carnet
       try { const s = await sb(); const { error } = await s.rpc('entree_ecrire', { p_col: col, p_id: id, p_joueur: joueur, p_val: val ?? null }); if (error) throw error; refresh([col]); return true }
       catch (e) { if (e?.code === 'PGRST202' || /could not find the function|does not exist/i.test(e?.message || '')) window.CO_EXT.noGuichet = true; console.error('entree_ecrire', e); return false }

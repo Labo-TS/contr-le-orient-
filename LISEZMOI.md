@@ -90,7 +90,13 @@ Ce module permet aux joueurs de répondre à la météo, au RPE ou à l'avant-ma
 - L'accès s'arrête tout seul à minuit, quand tu touches **Fermer l'accès**, ou quand tu quittes le mode joueur (sauf si tu as envoyé le lien dans un groupe).
 - Les joueurs ne voient que les prénoms. Si deux joueurs ont le même, l'initiale du nom s'ajoute (« Lucas M. »). Écris le prénom en premier dans la fiche, ou remplis **Prénom affiché aux joueurs**.
 
-**Envoyer un questionnaire dans un groupe de discussion** : dans **Effectif → Monitoring**, touche **QR code** (sur téléphone, aussi depuis **Mode joueur** sur l'accueil). Choisis le questionnaire, puis envoie l'image et le lien. Le lien vaut pour le jour même, jusqu'à minuit : refais-en un à chaque séance. Si tu ajoutes un joueur après l'envoi, il apparaît sur le même lien dès que ton appli est ouverte (il faut la version de `guichet.sql` du 28/12/2026 ou plus récente).
+**Lien fixe par catégorie** (il faut la version de `guichet.sql` du 29/12/2026 ou plus récente) : sur l'accueil, touche **Ouvrir un questionnaire**, ou dans **Effectif → Monitoring**, **Sur leurs téléphones**.
+- **Une seule fois** : touche **Envoyer le lien**, puis colle le message dans le groupe. Le lien ne change jamais.
+- **À chaque séance** : touche le questionnaire à ouvrir. Il s'affiche sur le même lien et se ferme à minuit. Sans questionnaire ouvert, le lien affiche « Rien à remplir pour l'instant », sans aucun prénom.
+- **Changer de lien** : seulement si quelqu'un d'extérieur l'a reçu. L'ancien ne marche plus.
+- Si tu ajoutes un joueur, il apparaît sur le même lien dès que ton appli est ouverte.
+
+**Accord des parents** : dans **Effectif → Joueurs**, le bouton **Accords des parents** liste les joueurs à cocher. Un joueur sans accord est signalé, mais il n'est pas bloqué.
 
 - Avec ce lien, un téléphone ne voit que la liste des prénoms et ne peut déposer que sa propre réponse.
 - Un joueur qui a déjà répondu ne peut plus changer sa réponse : c'est toi qui corriges avec **Corriger une réponse**.
@@ -109,7 +115,7 @@ Pendant la causerie, avance avec la flèche → ou un clic. Tu peux modifier tou
 ## À savoir
 
 - **Projet Supabase gratuit** : il se met en pause après 7 jours sans aucune connexion. Un clic sur *Restore* dans le tableau de bord Supabase le relance, et les données sont conservées.
-- **Données de mineurs** : elles sont stockées chez Supabase, en Europe (Paris). Préviens ton club et les familles, conformément au RGPD.
+- **Données de mineurs** : elles sont stockées chez Supabase, en Europe, dans la région choisie à la création du projet. Préviens ton club et les familles, conformément au RGPD.
 - **Ton propre code oublié** : un éducateur ne peut pas le réinitialiser pour toi. Dans Supabase → **Authentication → Users**, supprime ton utilisateur, puis recrée ton compte.
   Attention : tes données sont alors effacées, d'où l'intérêt d'exporter régulièrement depuis *Mes données*.
 - **Mettre à jour le site** : remplace les fichiers sur GitHub (*Add file → Upload files*). `config.js` ne change pas.
