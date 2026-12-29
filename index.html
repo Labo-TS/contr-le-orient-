@@ -101,6 +101,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 #sync.off{color:#ffc2c2;font-weight:700}
 #syncM{padding:10px var(--px);background:var(--warn);color:light-dark(#fff,#1b1300);font-weight:600}
 #syncM:empty{display:none}
+#nsM{position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px var(--px);background:#b3171d;color:#fff;font-weight:600}#nsM[hidden]{display:none}#nsM button{background:#fff;color:#8f1016;border-color:#fff;font-weight:700}
 .gear,.mebt{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border-radius:0;background:#1c4378;border:0;color:#fff;font-weight:700;font-size:0.9375rem;text-decoration:none}
 .gear{display:none;background:none}
 .gear.on{background:#fff;color:#103260}
@@ -160,8 +161,10 @@ body[data-v=accueil] #nav{position:relative;top:0;background:none}
  .hero .btn{display:none}
 }
 /* accueil sur téléphone : feuille du jour */
-.hm,#hKq{display:none}
-@media(max-width:899px){#hKq{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;background:#fff;border-color:#fff;color:#0a1f3f;font-family:Syne,"DM Sans",sans-serif;font-weight:700}#hKq[hidden]{display:none}}
+.hm,#hKq{display:none}#hQx{color:#fff;background:rgba(10,31,63,.55);border-color:rgba(255,255,255,.6)}#hQx[hidden]{display:none}.hx-a{flex-wrap:wrap}
+@media(max-width:899px){#hQx{min-height:48px;padding:8px 16px;font-weight:700}#hKq{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;background:#fff;border-color:#fff;color:#0a1f3f;font-family:Syne,"DM Sans",sans-serif;font-weight:700}#hKq[hidden]{display:none}}
+#acL{columns:2;column-gap:18px;margin-top:8px}#acL .chk{break-inside:avoid;margin:0;padding:9px 0;border-bottom:1px solid var(--line)}#acL small{display:block;color:var(--mut);font-size:.875rem}.jcap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+#qxDlg .lig .qx-st{color:var(--ok)}#qxDlg .lig>span:nth-child(2){flex:1 1 auto;min-width:0}#qxDlg .lig>.mut{flex:none;margin-left:auto}.qx-on{border-left:4px solid var(--ok)}
 #qxDlg .qx-im{display:block;width:min(100%,46vh);height:auto;margin:10px auto 0}
 :is(#kqDlg,#qxDlg) .chips{margin-top:14px}:is(#kqDlg,#qxDlg) .hsl{margin:10px -16px 0}:is(#kqDlg,#qxDlg) .lig{padding:8px 16px;min-height:64px;border-top:1px solid var(--line)}#kqDlg .lig:hover,#qxDlg .lig:hover{background:var(--pan)}:is(#kqDlg,#qxDlg) .lig .lic{background:var(--pan);font-size:1.25rem}
 @media(max-width:899px){.hm{display:block;margin:0 calc(var(--px)*-1)}.desk{display:none!important}}
@@ -844,6 +847,7 @@ dialog .acts{margin-top:14px}
 <div class="mep" id="meP" hidden><b id="who"></b><span class="mut" id="role"></span><button id="inst" hidden></button><button id="logout" hidden>Se déconnecter</button></div>
 </header>
 <div id="syncM" role="status"></div>
+<div id="nsM" role="alert" hidden></div>
 <nav id="nav" aria-label="Sous-menu"></nav>
 <div class="main" role="main">
 <div class="phd"><a class="bk" id="vb" href="#seances" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>Séances</a><h1 id="vt">Vue d’ensemble</h1>
@@ -851,13 +855,13 @@ dialog .acts{margin-top:14px}
 <div class="acts" data-for="seances"><button class="pri" id="sNew">Nouvelle séance</button></div>
 <div class="acts" data-for="mabiblio"><button class="pri" id="xNew">Nouvel exercice</button></div>
 <div class="acts" data-for="calendrier"><button id="pOpen">Planifier des séances</button><button class="pri" id="eNew">Ajouter</button></div>
-<div class="acts" data-for="rpe"><button id="moQx" hidden>QR code</button><button class="pri" id="moKiosk">Mode joueur</button></div>
+<div class="acts" data-for="rpe"><button id="moQx" hidden>Sur leurs téléphones</button><button class="pri" id="moKiosk">Mode joueur</button></div>
 </div>
 <div id="toast" role="status" popover="manual"></div>
 
 <!-- ============ BUREAU ============ -->
 <section class="view" id="v-accueil">
-<div class="hero"><div><h2 id="hDate"></h2><p id="hSub"></p></div><div class="hx-a"><button type="button" id="hKq" aria-haspopup="dialog">Mode joueur</button><a class="btn pri" href="#seances?n" id="quick" data-snew>Nouvelle séance</a></div></div>
+<div class="hero"><div><h2 id="hDate"></h2><p id="hSub"></p></div><div class="hx-a"><button type="button" id="hKq" aria-haspopup="dialog">Mode joueur</button><button type="button" id="hQx" aria-haspopup="dialog" hidden>Ouvrir un questionnaire</button><a class="btn pri" href="#seances?n" id="quick" data-snew>Nouvelle séance</a></div></div>
 <div class="hm" id="hm"></div>
 <div class="desk">
 <div class="panel cmsg"><div class="ph"><h3 aria-level="2">Messages</h3></div>
@@ -1329,6 +1333,7 @@ dialog .acts{margin-top:14px}
 <div><label for="jPoste">Poste</label><select id="jPoste"><option value="">À définir</option><option>Gardien</option><option>Défenseur</option><option>Milieu</option><option>Attaquant</option><option>Polyvalent</option></select></div>
 <div><label for="jAnnee">Année de naissance</label><input id="jAnnee" type="number" min="1950" max="2025" placeholder="2014" inputmode="numeric"></div>
 <div><label for="jLic">Licence</label><select id="jLic"><option value="">Normale</option><option value="mut">Mutée ★</option><option value="muthp">Mutée hors période ★</option></select></div>
+<div style="flex-basis:100%"><label class="chk"><input type="checkbox" id="jAcc"> Accord des parents reçu pour les questionnaires</label><div id="jAccW" hidden style="max-width:240px"><label for="jAccD">Reçu le</label><input id="jAccD" type="date"></div></div>
 <div id="jMutW" hidden><label for="jMutD">Date de mutation</label><input id="jMutD" type="date"></div>
 </div>
 <p class="err" id="jErr" role="alert"></p>
@@ -1390,10 +1395,12 @@ dialog .acts{margin-top:14px}
 <div class="acts"><button class="pri" id="eSave">Enregistrer</button><button type="button" class="ghost" data-dx>Annuler</button></div>
 </form></dialog>
 <dialog id="pkDlg" aria-labelledby="pkT"></dialog>
+<dialog id="acDlg" aria-labelledby="acH"><div class="pb"><h2 id="acH">Accords des parents</h2><p style="margin:4px 0 0">Coche chaque joueur dont tu as reçu l’accord signé pour les questionnaires. <b id="acN"></b></p>
+<div id="acL"></div><p class="err" id="acE" role="alert"></p><div class="acts"><button type="button" class="pri" data-dx>Terminé</button></div></div></dialog>
 <dialog id="kqDlg" aria-labelledby="kqT"><div class="pb"><h2 id="kqT">Mode joueur</h2><p style="margin:4px 0 0">Choisis le questionnaire, puis passe le téléphone à tes joueurs.</p>
 <div class="chips" id="kqG" role="group" aria-label="Catégorie"></div><div class="hsl" id="kqL"></div>
-<div class="acts"><button type="button" id="kqQx" hidden>Envoyer un QR code</button><button type="button" class="ghost" data-dx>Annuler</button></div></div></dialog>
-<dialog id="qxDlg" aria-labelledby="qxH"><div class="pb"><h2 id="qxH">QR code à envoyer</h2><div id="qxB"></div></div></dialog>
+<div class="acts"><button type="button" id="kqQx" hidden>Ouvrir sur leurs téléphones</button><button type="button" class="ghost" data-dx>Annuler</button></div></div></dialog>
+<dialog id="qxDlg" aria-labelledby="qxH"><div class="pb"><h2 id="qxH">Questionnaires sur leurs téléphones</h2><div id="qxB"></div></div></dialog>
 <dialog id="seDlg" aria-labelledby="seDlgH"><form method="dialog" class="pb">
 <h2 id="seDlgH" style="margin-bottom:8px">Une séance n’est pas enregistrée</h2>
 <p style="margin:0"><b id="seDlgT"></b> est encore ouverte dans le concepteur. Si tu continues, elle sera perdue.</p>
@@ -1544,6 +1551,15 @@ async function setShare(c,id,on){
 }
 const shareBtn=(c,id)=>OWN&&db?`<button class="sm ${isShared(c,id)?'on-share':''}" data-share="${c}|${esc(id)}" aria-pressed="${isShared(c,id)}">${isShared(c,id)?'Partagé ✓':'Partager'}</button>`:'';
 document.addEventListener('click',e=>{const b=e.target.closest('[data-share]');if(!b)return;const[c,id]=b.dataset.share.split('|');setShare(c,id,!isShared(c,id))});
+
+/* saisies automatiques non enregistrées : bandeau rouge tant que ce n'est pas réglé (clé -> fonction qui réessaie) */
+const NS=new Map();
+function nsv(k,ok,again){if(ok)NS.delete(k);else NS.set(k,again);const n=NS.size,B=$('#nsM');B.hidden=!n;
+  if(n&&!B.dataset.w)B.innerHTML=`<span>${n>1?n+' saisies ne sont pas enregistrées':'Ta dernière saisie n’est pas enregistrée'}. Garde l’appli ouverte et réessaie.</span><button type="button" id="nsGo">Réessayer</button>`;return ok}
+$('#nsM').addEventListener('click',async e=>{if(e.target.id!=='nsGo')return;const B=$('#nsM');B.dataset.w=1;e.target.disabled=true;e.target.textContent='Envoi…';
+  for(const f of [...NS.values()])await f();delete B.dataset.w;
+  if(NS.size)nsv(NS.keys().next().value,false,NS.values().next().value);else toast('Tout est enregistré')});
+addEventListener('beforeunload',e=>{if(NS.size){e.preventDefault();e.returnValue=''}});
 
 async function save(c,id,obj){
   obj=JSON.parse(JSON.stringify({...obj,maj:Date.now()}));   // retire les champs « undefined »
@@ -1745,7 +1761,7 @@ const moId=(d,g)=>d+'_'+String(g).replace(/[^A-Za-z0-9]/g,'');
 const moDef=c=>()=>({date:$('#moD').value,groupe:$('#moG').value,entries:{},...(c==='hooper'?{ctx:'Match'}:c==='rpe'?{type:'Entraînement',duree:null}:{})});
 /* copies de travail (on n'écrase pas ce qui est en cours de saisie) */
 const MOW={},MOT={};let moEditAt=0;
-function moWork(c,id,def){const src=S[c].find(x=>x.id===id),busy=MOT[c+id]||Date.now()-moEditAt<3000;if(!MOW[c+id]||(!busy&&src))MOW[c+id]=src?JSON.parse(JSON.stringify(src)):def();MOW[c+id].entries=MOW[c+id].entries||{};return MOW[c+id]}
+function moWork(c,id,def){const src=S[c].find(x=>x.id===id),busy=MOT[c+id]||NS.has('mo'+c+id)||Date.now()-moEditAt<3000;if(!MOW[c+id]||(!busy&&src))MOW[c+id]=src?JSON.parse(JSON.stringify(src)):def();MOW[c+id].entries=MOW[c+id].entries||{};return MOW[c+id]}
 const MOST={meteo:'#moMSt',hooper:'#moHSt',rpe:'#moRSt',presences:'#prSt'};
 /* questionnaires (version GitHub) : n'envoyer que ce qui a changé, entrée par entrée,
    pour ne jamais effacer une réponse arrivée entre-temps d'un téléphone (guichet.sql) */
@@ -1767,7 +1783,7 @@ async function moSaveEntries(c,id){
 }
 function moSave(c,id,now){
   moEditAt=Date.now();$(MOST[c]).textContent='Modifications…';clearTimeout(MOT[c+id]);
-  const go=async()=>{MOT[c+id]=null;const ok=EXT&&db&&MOQ.includes(c)?await moSaveEntries(c,id):await save(c,id,(({id:_,maj,...o})=>o)(MOW[c+id]));$(MOST[c]).textContent=ok?'Enregistré':'Non enregistré';return ok};
+  const go=async()=>{MOT[c+id]=null;const ok=EXT&&db&&MOQ.includes(c)?await moSaveEntries(c,id):await save(c,id,(({id:_,maj,...o})=>o)(MOW[c+id]));$(MOST[c]).textContent=ok?'Enregistré':'Non enregistré';return nsv('mo'+c+id,ok,()=>moSave(c,id,true))};
   if(now)return go();MOT[c+id]=setTimeout(go,600);
 }
 const moAll=c=>{const L=S[c].slice();Object.keys(MOW).filter(k=>k.startsWith(c)).forEach(k=>{const w=MOW[k],id=k.slice(c.length),i=L.findIndex(x=>x.id===id);if(i>=0)L[i]={...w,id};else if(Object.keys(w.entries||{}).length)L.push({...w,id})});return L};
@@ -2066,8 +2082,9 @@ const kDay=()=>esc(capF(pd(KS.d).toLocaleDateString('fr-FR',{weekday:'long',day:
 const kQn=(q=KS.q)=>KQ.find(x=>x[0]===q);
 function kRender(){kRender0();const k=$('#kiosk');if(!KS)return;
   if(KS.step==='qr'&&KS.guichet)k.innerHTML=tQR();
+  if(KS.step==='attente')k.innerHTML=kNote('Rien à remplir pour l’instant','Garde ce lien. Le questionnaire s’affichera ici quand ton coach l’ouvrira.');
   if(KS.step==='closed')k.innerHTML=kNote('Ce questionnaire est fermé','Demande à ton coach.');
-  k.classList.toggle('k-rem',!!KS.remote);k.classList.toggle('k-wide',['merci','closed','adm'].includes(KS.step));
+  k.classList.toggle('k-rem',!!KS.remote);k.classList.toggle('k-wide',['merci','closed','attente','adm'].includes(KS.step));
   if(!KS.remote)k.insertAdjacentHTML('afterbegin',`<button class="k-x" data-k="quit" aria-label="Quitter le mode joueur et revenir au site" title="Revenir au site">${KSV('M6 6l12 12M18 6L6 18')}</button>`)}
 /* ---------- ACCÈS TÉLÉPHONE (tablette du coach) : QR code vers #q=<clé> ---------- */
 let tPoll=null;
@@ -2118,22 +2135,51 @@ const qxT=(q,ctx)=>q==='hooper'?(ctx==='Entraînement'?'Avant l’entraînement'
 const qxDay=d=>pd(d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
 const qxOk=()=>!!(EXT&&db&&typeof qrcode==='function');
 let QX=null,qxG='';
-async function qxDraw(k){
+async function qxDraw(k){const fx=!!k.fixe;
   const c=document.createElement('canvas'),W=1080,H=1350,M=64,g=c.getContext('2d'),SY='Syne,"Arial Black",sans-serif',DM='"DM Sans",Arial,sans-serif';c.width=W;c.height=H;
   try{await Promise.all(['800 100px Syne','700 40px Syne','500 30px "DM Sans"','700 30px "DM Sans"'].map(f=>document.fonts.load(f)))}catch(e){}
   g.fillStyle='#07152b';g.fillRect(0,0,W,H);const bg=await cvBg();if(bg)g.drawImage(bg,0,0,W,H);
   const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgba(7,21,43,.66)');gr.addColorStop(.5,'rgba(7,21,43,.6)');gr.addColorStop(1,'rgba(5,14,30,.95)');g.fillStyle=gr;g.fillRect(0,0,W,H);
-  g.fillStyle='#fff';g.font=`700 30px ${DM}`;g.fillText(k.g,M,84);g.textAlign='right';g.fillText(capF(qxDay(k.d)),W-M,84);g.textAlign='left';
+  g.fillStyle='#fff';g.font=`700 30px ${DM}`;g.fillText(k.g,M,84);g.textAlign='right';g.fillText(fx?'Lien fixe':capF(qxDay(k.d)),W-M,84);g.textAlign='left';
   g.fillStyle='rgba(255,255,255,.55)';g.fillRect(M,108,W-2*M,2);
-  const t=qxT(k.q,k.ctx).toUpperCase();let z=104;do{z-=2;g.font=`800 ${z}px ${SY}`}while(g.measureText(t).width>W-2*M&&z>30);
+  const t=fx?'QUESTIONNAIRES':qxT(k.q,k.ctx).toUpperCase();let z=104;do{z-=2;g.font=`800 ${z}px ${SY}`}while(g.measureText(t).width>W-2*M&&z>30);
   g.fillStyle='#fff';g.fillText(t,M-2,238);g.fillStyle='#e0303a';g.fillRect(M,270,96,8);
   const qr=qrcode(0,'M');qr.addData(k.url);qr.make();const n=qr.getModuleCount(),u=Math.floor(780/(n+8)),B=u*(n+8),x0=Math.round((W-B)/2),y0=318;
   g.fillStyle='#fff';g.fillRect(x0,y0,B,B);g.fillStyle='#000';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))g.fillRect(x0+(x+4)*u,y0+(y+4)*u,u,u);
   g.textAlign='center';g.fillStyle='#fff';g.font=`700 40px ${SY}`;g.fillText('Scanne, puis touche ton prénom',W/2,y0+B+84);
-  g.font=`500 32px ${DM}`;g.fillText('Sur ton téléphone, touche plutôt le lien du message.',W/2,y0+B+138);g.fillStyle='#d5deeb';g.fillText('Réponse possible jusqu’à minuit.',W/2,y0+B+184);
+  g.font=`500 32px ${DM}`;g.fillText('Sur ton téléphone, touche plutôt le lien du message.',W/2,y0+B+138);g.fillStyle='#d5deeb';g.fillText(fx?'Garde ce lien : c’est toujours le même.':'Réponse possible jusqu’à minuit.',W/2,y0+B+184);
   return new Promise(ok=>c.toBlob(ok,'image/png'))}
-const qxMsg=k=>`${kQn(k.q)[1]} ${qxT(k.q,k.ctx)}, ${k.g}, ${qxDay(k.d)}\nTouche le lien, choisis ton prénom et réponds avant minuit :\n${k.url}`;
+const qxMsg=k=>k.fixe?`⚽ Questionnaires ${k.g}\nVoici le lien à garder, c’est toujours le même. Quand je te le demande, touche-le, choisis ton prénom et réponds :\n${k.url}`:`${kQn(k.q)[1]} ${qxT(k.q,k.ctx)}, ${k.g}, ${qxDay(k.d)}\nTouche le lien, choisis ton prénom et réponds avant minuit :\n${k.url}`;
 const qxFree=()=>{if(QX?.src)URL.revokeObjectURL(QX.src);QX=null};
+/* fenêtre du coach, version lien fixe : ouvrir ou fermer un questionnaire, envoyer le lien (une seule fois) */
+const lUrl=cle=>location.origin+location.pathname+'#l='+cle;
+const qxGs=(L)=>`<div class="chips" role="group" aria-label="Catégorie"${L.length<2?' hidden':''}>${L.map(g=>`<button type="button" data-qxg="${esc(g)}" aria-pressed="${g===qxG}">${esc(g)}</button>`).join('')}</div>`;
+let QL=null;
+async function qxFixe(neuf){qxFree();const L=GROUPES.filter(g=>players(g).length);if(!L.includes(qxG))qxG=L[0]||'';const g=qxG,n=++qxN;
+  if(QL?.g!==g)$('#qxB').innerHTML=qxGs(L)+'<p class="mut" role="status">Chargement…</p>';
+  const l=await EXT.lienDuGroupe(g,neuf);if(n!==qxN||!$('#qxDlg').open)return;
+  if(!l){QL=null;if(EXT.noLien){qxList();return}$('#qxB').innerHTML=qxGs(L)+'<p class="mo-warn" style="margin:10px 0 0">Pas de réseau : réessaie dans un instant.</p><div class="acts"><button type="button" class="pri" data-qxa="fixe">Réessayer</button><button type="button" class="ghost" data-dx>Annuler</button></div>';return}
+  QL={...l,g};qxFDraw(L)}
+function qxFDraw(L=GROUPES.filter(g=>players(g).length)){const g=qxG,P=players(g),d=today(),on=KQ.find(x=>x[0]===QL.q),sa=P.filter(j=>accNeed(j)&&!j.acc).length;
+  $('#qxB').innerHTML=`${qxGs(L)}<p style="margin:10px 0 0">${on?`<b>${esc(qxT(QL.q,QL.ctx))}</b> est ouvert jusqu’à minuit pour les ${esc(g)}.`:`Rien n’est ouvert pour les ${esc(g)}. Touche un questionnaire pour l’ouvrir sur leurs téléphones.`}</p>
+<div class="hsl">${KQ.map(([q,ic])=>{const o=q===QL.q,x=moAll(q).find(y=>y.id===moId(d,g)),r=P.filter(j=>kDone(q,x?.entries?.[j.id])).length,rs=r?`${r} sur ${P.length} ${r>1?'ont':'a'} répondu`:'aucune réponse aujourd’hui';
+    return`<button type="button" class="lig${o?' qx-on':''}" data-qxo="${q}" aria-pressed="${o}"><span class="lic" aria-hidden="true">${ic}</span><span><b>${o?'':'Ouvrir : '}${esc(qxT(q,o?QL.ctx:x?.ctx))}</b><small${o?' class="qx-st"':''}>${o?'Ouvert, ':''}${o?rs:capF(rs)}</small></span>${o?'<span class="mut">Fermer</span>':CHV}</button>`}).join('')}</div>
+${sa?`<p class="mut" style="margin:10px 0 0">${sa>1?sa+' joueurs n’ont pas':'1 joueur n’a pas'} encore l’accord des parents : ${sa>1?'ils ne doivent':'il ne doit'} pas répondre.</p>`:''}
+<div class="acts"><button type="button" class="pri" data-qxa="lien">Envoyer le lien des ${esc(g)}</button><button type="button" class="ghost" data-dx>Terminé</button></div>
+<p class="mut" style="margin:8px 0 0">Le lien ne change jamais : envoie-le une seule fois au groupe.</p>`}
+async function qxFOpen(q){const g=qxG,off=q===QL.q,old=QL.guichet;$$('#qxB button').forEach(b=>b.disabled=true);let ok;
+  if(off){ok=await EXT.lienPoser(g,null);if(ok&&old)await EXT.guichetFermer(old)}
+  else{const k=await gKey(q,g,true);ok=!!k&&await EXT.lienPoser(g,k.cle)}
+  if(!ok)toast('Pas de réseau : réessaie dans un instant');else toast(off?'Questionnaire fermé':`${qxT(q)} : ouvert pour les ${g}`);
+  if($('#qxDlg').open)await qxFixe()}
+async function qxFShow(){const g=qxG,me_=++qxN,k={fixe:true,g,url:lUrl(QL.cle),d:today()},B=$('#qxB');B.innerHTML='<p class="mut" role="status">Préparation du lien…</p>';
+  const blob=await qxDraw(k);if(me_!==qxN||!$('#qxDlg').open)return;if(!blob){toast('Image impossible à créer');qxFDraw();return}
+  const file=new File([blob],`lien-questionnaires-${String(g).replace(/[^\w]/g,'')}.png`,{type:'image/png'});let sh=false;try{sh=!!navigator.canShare?.({files:[file]})}catch(e){}
+  QX={k,file,src:URL.createObjectURL(blob)};
+  B.innerHTML=`<img class="qx-im" src="${QX.src}" alt="QR code du lien fixe des ${esc(g)}"><p style="margin:10px 0 0">Envoie le lien avec l’image : un joueur ne peut pas scanner son propre écran.</p>
+<div class="acts"><button type="button" class="pri" data-qxa="copy">Copier le message et le lien</button>${sh?'<button type="button" data-qxa="share">Envoyer l’image</button>':''}<button type="button" data-qxa="save">Enregistrer l’image</button></div>
+<div class="acts"><button type="button" class="ghost" data-qxa="fixe">Retour</button><button type="button" class="ghost danger" data-qxa="neuf">Changer de lien</button></div>
+<p class="mut" style="margin:8px 0 0">Change de lien seulement si quelqu’un d’extérieur l’a reçu : l’ancien ne marchera plus.</p>`}
 function qxList(){qxFree();const L=GROUPES.filter(g=>players(g).length);if(!L.includes(qxG))qxG=L[0]||'';
   $('#qxB').innerHTML=`<p style="margin:4px 0 0">Choisis le questionnaire d’aujourd’hui. Tu obtiens une image et un lien à envoyer à tes joueurs.</p>
 <div class="chips" role="group" aria-label="Catégorie"${L.length<2?' hidden':''}>${L.map(g=>`<button type="button" data-qxg="${esc(g)}" aria-pressed="${g===qxG}">${esc(g)}</button>`).join('')}</div>
@@ -2151,11 +2197,13 @@ async function qxShow(q,g){qxFree();qxG=g;const me_=++qxN,B=$('#qxB');B.innerHTM
 ${k.old?'<p class="mo-warn" style="margin:10px 0 0">Tes joueurs ont changé depuis la création de ce lien, et la liste n’a pas pu être mise à jour. Le joueur qui manque peut répondre sur ton appareil, dans le mode joueur.</p>':''}
 <div class="acts">${sh?'<button type="button" class="pri" data-qxa="share">Envoyer l’image</button>':''}<button type="button"${sh?'':' class="pri"'} data-qxa="save">Enregistrer l’image</button><button type="button" data-qxa="copy">Copier le lien</button></div>
 <div class="acts"><button type="button" class="ghost" data-qxa="list">Autre questionnaire</button><button type="button" class="ghost danger" data-qxa="close">Fermer l’accès</button><button type="button" class="ghost" data-dx>Terminé</button></div>`}
-const qxOpen=g=>{if(!GROUPES.some(x=>players(x).length)){toast('Ajoute d’abord des joueurs dans cette catégorie');return}qxG=g;qxList();$('#qxDlg').showModal()};
+const qxOpen=g=>{if(!GROUPES.some(x=>players(x).length)){toast('Ajoute d’abord des joueurs dans cette catégorie');return}qxG=g;QL=null;$('#qxDlg').showModal();if(EXT.lienDuGroupe&&!EXT.noLien)qxFixe();else qxList()};
 $('#moQx').onclick=()=>qxOpen($('#moG').value);
 $('#qxDlg').addEventListener('close',()=>{qxN++;qxFree()});
 $('#qxB').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
-  if(D.qxg){qxG=D.qxg;qxList();$('#qxB [aria-pressed=true]').focus();return}
+  if(D.qxg){qxG=D.qxg;if(EXT.noLien||!EXT.lienDuGroupe)qxList();else await qxFixe();$('#qxB .chips [aria-pressed=true]')?.focus();return}
+  if(D.qxo){qxFOpen(D.qxo);return}if(D.qxa==='fixe'){qxFixe();return}if(D.qxa==='lien'){qxFShow();return}
+  if(D.qxa==='neuf'){if(!D.armed){b.dataset.armed=1;b.textContent='Confirmer le changement ?';return}await qxFixe(true);if(QL)qxFShow();return}
   if(D.qx){qxShow(D.qx,qxG);return}
   if(!D.qxa||!QX)return;const{k,file,src}=QX;
   if(D.qxa==='list'){qxN++;qxList();return}
@@ -2167,19 +2215,24 @@ $('#qxB').addEventListener('click',async e=>{const b=e.target.closest('button');
 const qDone=q=>q==='meteo'?{c:'_'}:q==='rpe'?{rpe:0}:{som:1,fat:1,jam:1,str:1,pret:1};
 let qPoll=null;
 function qApply(i){const same=KS.q===i.q;KS.q=i.q;KS.g=i.groupe;KS.d=i.date;KS.list=Array.isArray(i.joueurs)?i.joueurs:[];const loc=KS.rw?.entries||{};KS.rw={ctx:i.ctx,entries:{...Object.fromEntries((i.faits||[]).map(id=>[id,qDone(i.q)])),...(same?loc:{})}}}
-async function qOpen(cle){
+/* fixe = lien fixe d'une catégorie (#l=) : il suit le questionnaire que le coach ouvre, et attend quand il n'y en a pas */
+const qInfos=()=>KS.fixe?EXT.lienInfos(KS.cle):EXT.guichetInfos(KS.cle);
+function qSet(i){if(i.attente){KS.g=i.groupe;KS.step='attente';KS.list=[];KS.jid=null}else{const nv=KS.step==='attente'||KS.q!==i.q||KS.d!==i.date;qApply(i);if(nv){KS.step='grid';KS.jid=null}}}
+async function qOpen(cle,fixe){
   clearTimeout(timer);document.title='Questionnaire, Contrôle orienté';
-  KS={remote:true,cle,q:'meteo',g:'',d:today(),step:'grid',admin:false,list:[],rw:{entries:{}},msg:''};
+  KS={remote:true,cle,fixe:!!fixe,q:'meteo',g:'',d:today(),step:'grid',admin:false,list:[],rw:{entries:{}},msg:''};
   document.body.classList.add('kiosk-on');$('#kiosk').hidden=false;$('#kiosk').classList.add('k-rem','k-wide');$('#kiosk').innerHTML=kNote('Chargement…','');
-  const i=await EXT.guichetInfos(cle);
+  const i=await qInfos();
   if(i===undefined){$('#kiosk').innerHTML=kNote('Pas de réseau','Vérifie ta connexion puis réessaie.','<button class="pri" onclick="location.reload()">Réessayer</button>');return}
   if(!i){KS.step='closed';kRender();return}
-  qApply(i);kRender();
-  clearInterval(qPoll);qPoll=setInterval(async()=>{if(!KS?.remote||KS.step!=='grid'||document.hidden)return;const x=await EXT.guichetInfos(cle);if(x===null){KS.step='closed';kRender()}else if(x){qApply(x);kRender()}},10000);
+  qSet(i);kRender();
+  const lire=async()=>{if(!KS?.remote||!['grid','attente'].includes(KS.step)||document.hidden)return;const x=await qInfos();if(!['grid','attente'].includes(KS.step))return;if(x===null){KS.step='closed';kRender()}else if(x){qSet(x);kRender()}};
+  clearInterval(qPoll);qPoll=setInterval(lire,10000);document.addEventListener('visibilitychange',lire);
 }
 async function qAnswer(entry){
-  if(KS.busy)return;KS.busy=true;KS.msg='';const r=await EXT.guichetRepondre(KS.cle,KS.jid,entry);KS.busy=false;
+  if(KS.busy)return;KS.busy=true;KS.msg='';const r=await(KS.fixe?EXT.lienRepondre(KS.cle,KS.q,KS.d,KS.jid,entry):EXT.guichetRepondre(KS.cle,KS.jid,entry));KS.busy=false;
   if(r==='reseau'){KS.msg='Pas de réseau, réessaie.';kRender();return}
+  if(r==='change'||(r==='ferme'&&KS.fixe)){const i=await qInfos();KS.rw={entries:{}};KS.step='attente';if(i)qSet(i);if(i&&!i.attente)KS.msg='Ce questionnaire vient de changer. Touche ton prénom pour répondre au nouveau.';kRender();return}
   if(r==='ferme'){KS.step='closed';kRender();return}
   if(r==='ok'){KS.rw.entries[KS.jid]=qDone(KS.q);KS.step='merci';kRender();clearTimeout(KS.t);KS.t=setTimeout(()=>{if(KS?.step==='merci'){KS.step='grid';KS.jid=null;kRender()}},1600);return}
   if(r==='deja')KS.rw.entries[KS.jid]=qDone(KS.q);
@@ -2577,10 +2630,11 @@ $('#jPhotoX').onclick=()=>{jPhoto=null;showJAv()};$('#jPhB').onclick=()=>$('#jPh
 const jTab=t=>{$$('[data-jt]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.jt===t)));$('#jOne').hidden=t!=='one';$('#jAll').hidden=t!=='all'};
 $('#jTabs').addEventListener('click',e=>{const t=e.target.dataset.jt;if(t)jTab(t)});
 const jPreP=()=>{$('#jPre').placeholder=kBase($('#jNom').value)||'Ex. Lucas'};$('#jNom').addEventListener('input',jPreP);
+const jAccS=()=>{$('#jAccW').hidden=!$('#jAcc').checked};$('#jAcc').addEventListener('change',()=>{if($('#jAcc').checked&&!$('#jAccD').value)$('#jAccD').value=today();jAccS()});
 const jMut=()=>{$('#jMutW').hidden=!$('#jLic').value};$('#jLic').addEventListener('change',jMut);
 /* ouvre la fenêtre : id = joueur à modifier, sinon ajout (tab 'one' ou 'all') */
 function jOpen(id,tab='one'){const j=S.joueurs.find(x=>x.id===id),g=jCatV();jEdit=j?id:null;jPhoto=okPhoto(j?.photo)?j.photo:null;
-  $('#jNom').value=j?.nom||'';$('#jPre').value=j?.pre||'';jPreP();$('#jPoste').value=j?.poste||'';$('#jAnnee').value=j?.annee||'';$('#jLic').value=j?.lic||'';$('#jMutD').value=j?.mutD||'';if(j||g)$('#jGroupe').value=j?j.groupe:g;if(g)$('#bkG').value=g;jMut();
+  $('#jNom').value=j?.nom||'';$('#jPre').value=j?.pre||'';jPreP();$('#jPoste').value=j?.poste||'';$('#jAnnee').value=j?.annee||'';$('#jLic').value=j?.lic||'';$('#jMutD').value=j?.mutD||'';$('#jAcc').checked=!!j?.acc;$('#jAccD').value=j?.acc||'';jAccS();if(j||g)$('#jGroupe').value=j?j.groupe:g;if(g)$('#bkG').value=g;jMut();
   $('#jFormT').textContent=j?'Modifier '+jn(j):'Ajouter un joueur';$('#jTabs').hidden=!!j;$('#jErr').textContent=$('#bkErr').textContent='';jTab(j?'one':tab);showJAv();
   const d=$('#jDlg');if(!d.open)d.showModal();if(!j)$(tab==='all'?'#bkL':'#jNom').focus()}
 $('#jNew').onclick=()=>jOpen();
@@ -2590,7 +2644,7 @@ $('#jF').addEventListener('submit',async e=>{e.preventDefault();const er=$('#jEr
   if(!nom){er.textContent='Indique le prénom du joueur.';$('#jNom').focus();return}
   if(!g){er.textContent='Choisis d’abord tes catégories dans Paramètres.';return}
   const o={nom,groupe:g,poste:$('#jPoste').value,annee:+$('#jAnnee').value||null};if($('#jLic').value){o.lic=$('#jLic').value;if($('#jMutD').value)o.mutD=$('#jMutD').value}
-  if(jPhoto)o.photo=jPhoto;if($('#jPre').value.trim())o.pre=$('#jPre').value.trim();
+  if($('#jAcc').checked)o.acc=$('#jAccD').value||today();if(jPhoto)o.photo=jPhoto;if($('#jPre').value.trim())o.pre=$('#jPre').value.trim();
   const prev=S.joueurs.find(j=>j.id===jEdit);if(prev?.ex)o.ex=true;const id=jEdit||uid(),b=$('#jSave');b.disabled=true;
   const ok=await save('joueurs',id,o);b.disabled=false;if(!ok){er.textContent='L’enregistrement a échoué. Vérifie ta connexion, puis réessaie.';return}
   toast(jEdit?'Joueur modifié':'Joueur ajouté');$('#jDlg').close();if(jCatV()&&jCatV()!==g)jCatSet(g);
@@ -2632,26 +2686,34 @@ function jFiche(j){
     st.lr.acute?`<div class="ro"><span>Charge des 7 derniers jours</span><b${st.lr.acwr>1.5?' class="wa"':''}>${fr(st.lr.acute,0)} UA${st.lr.acwr!=null?`, ACWR ${fr(st.lr.acwr,2)}`:''}</b></div>`:''].join('');
   const L=(jCatV()?[jCatV()]:GROUPES).flatMap(g=>players(g).sort(byPos)),n=L.findIndex(x=>x.id===j.id),go=(x,c,l)=>x?`<a class="${c}" href="${jHref(x.id)}" aria-label="${l} : ${esc(jn(x))}">${c==='pv'?CHV:''}<span>${l}</span>${c==='pv'?'':CHV}</a>`:'';
   return`<div class="fnav"><a class="bk" href="#effectif">${CHV}Joueurs</a><div>${go(L[n-1],'pv','Précédent')}${go(L[n+1],'nx','Suivant')}</div></div>
-<div class="fh">${av(j)}<div><h2 id="jFn" tabindex="-1">${esc(jn(j))}</h2><p>${esc([j.poste||'Poste à définir',j.groupe,j.annee].filter(Boolean).join(', '))}</p>${j.lic==='mut'||j.lic==='muthp'?`<p>${mutStar(j)} ${j.lic==='mut'?'Licence mutée':'Licence mutée hors période'}${j.mutD?' le '+esc(pd(j.mutD).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})):''}</p>`:''}${w?`<p class="${w.lvl>2?'al':'wa'}">${esc(w.t)}</p>`:''}</div>
+<div class="fh">${av(j)}<div><h2 id="jFn" tabindex="-1">${esc(jn(j))}</h2><p>${esc([j.poste||'Poste à définir',j.groupe,j.annee].filter(Boolean).join(', '))}</p>${j.lic==='mut'||j.lic==='muthp'?`<p>${mutStar(j)} ${j.lic==='mut'?'Licence mutée':'Licence mutée hors période'}${j.mutD?' le '+esc(pd(j.mutD).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})):''}</p>`:''}${w?`<p class="${w.lvl>2?'al':'wa'}">${esc(w.t)}</p>`:''}${accNeed(j)?`<p class="${j.acc?'mut':'wa'}">${j.acc?'Accord des parents reçu le '+esc(pd(j.acc).toLocaleDateString('fr-FR')):'Accord des parents à recevoir'}</p>`:''}</div>
 <div class="acts"><button data-jedit="${esc(j.id)}">Modifier</button><a class="btn pri" href="#bilan?j=${E(j.id)}">Voir son bilan</a>${menu('Autres actions pour '+jn(j),`<a class="btn" href="#presences">Ouvrir les présences</a><button class="danger" data-del="joueurs|${esc(j.id)}">Retirer de l’effectif</button>`)}</div></div>
 <div class="chf">${big(pr.den?pct_(pr.brut):'—',pr.den?`de présence, ${pr.pres} sur ${pl_(pr.den,'séance')}`:'pas encore d’appel')}${big(PL.length?min+' min':'—',PL.length?'jouées en '+pl_(PL.length,'match'):'pas encore de match joué')}${big(V&&ok(V.l)?fr(V.l,1)+' km/h':'—',V&&ok(V.l)?'de VMA'+(dv(V)!=null?', '+sg(dv(V)):''):'VMA pas encore mesurée')}${big(moy?fr(moy,1)+' / 4':'—',moy?'à la dernière évaluation':'pas encore d’évaluation')}</div>
 <div class="fdu">${sec('Sa forme',forme||none('Rien pour l’instant : ses réponses aux questionnaires du mode joueur s’afficheront ici.'),forme?`<a href="#rpe?j=${E(j.id)}">Détail</a>`:'')}
 ${sec('Ses matchs',ML.length?ML.slice(-5).reverse().map(x=>{const g=[x.b?pl_(x.b,'but'):'',x.pd?`${x.pd} passe${x.pd>1?'s':''} décisive${x.pd>1?'s':''}`:''].filter(Boolean).join(', ');return`<div class="ro r3"><span>${esc(x.m.adv||'Adversaire à préciser')}${g?`<small>${g}</small>`:''}</span><span>${resOf(x.m)?esc(x.m.sc.n+' – '+x.m.sc.e):''}</span><b>${x.mi} min</b></div>`}).join(''):none('Pas encore de match cette saison.'),'')}
 ${sec('Son évaluation',ev?`<p class="cap" style="margin-top:0">${esc(ev.l)}</p>`+doms.map(d=>{const v=evAvg(ev.n,d);return v==null?'':`<div class="dm"><span>${esc(d.nom)}</span><i style="--w:${v/4*100}%"></i><b>${fr(v,1)}</b></div>`}).join(''):none('Pas encore d’évaluation cette saison.'),`<a href="#eval?j=${E(j.id)}">${ev?'Modifier':'Évaluer'}<span class="sr"> ${esc(jn(j))}</span></a>`)}
 ${sec('Ses tests',T.length?T.filter(x=>ok(x.l)).map(x=>{const v=dv(x);return`<div class="ro r3"><span>${esc(x.t.nom.replace(/\s*\(.*\)$/,''))}</span><span${v&&(v>0)===!!x.t.hi?' class="up"':''}>${v==null?'':sg(v)}</span><b>${fr(x.l,2)} ${esc(x.t.u)}</b></div>`}).join(''):none('Pas encore de test cette saison.'))}</div>`}
+/* accord des parents pour les questionnaires : j.acc = date de réception. Les séniors n'en ont pas besoin. */
+const accNeed=j=>j.groupe!=='Séniors',accL=()=>(jCatV()?[jCatV()]:GROUPES).flatMap(players).filter(accNeed);
+function accRender(){const L=accL(),n=L.filter(j=>j.acc).length;$('#acN').textContent=`${n} sur ${L.length} ${n>1?'reçus':'reçu'}`;
+  setH($('#acL'),L.slice().sort((a,b)=>a.groupe.localeCompare(b.groupe,'fr',{numeric:true})||jCmp(a,b)).map(j=>`<label class="chk"><input type="checkbox" data-acc="${esc(j.id)}"${j.acc?' checked':''}><span>${esc(jn(j))}<small>${jCatV()?'':esc(j.groupe)+(j.acc?', ':'')}${j.acc?'reçu le '+esc(pd(j.acc).toLocaleDateString('fr-FR')):''}</small></span></label>`).join(''))}
+document.addEventListener('click',e=>{if(e.target.closest('#acOpen')){accRender();$('#acDlg').showModal()}});
+$('#acL').addEventListener('change',async e=>{const x=e.target,j=S.joueurs.find(y=>y.id===x.dataset.acc);if(!j)return;const{id,acc,...o}=j;if(x.checked)o.acc=today();x.disabled=true;
+  if(!await save('joueurs',id,o)){x.checked=!x.checked;$('#acE').textContent='L’enregistrement a échoué. Vérifie ta connexion, puis réessaie.'}else $('#acE').textContent='';x.disabled=false;$('#acL')._h=null;accRender();$(`#acL [data-acc="${CSS.escape(id)}"]`)?.focus()});
 function renderJ(){if(!$('#v-effectif').classList.contains('on'))return;
   const q=location.hash.startsWith('#effectif?')?new URLSearchParams(location.hash.split('?')[1]).get('j'):null,jq=S.joueurs.find(j=>j.id===q),L=$('#jList');
   if(jq&&jCatV()&&jCatV()!==jq.groupe)jCatSet(jq.groupe);
   const cat=jCatV(),GV=cat?[cat]:GROUPES,ALL=GV.flatMap(g=>players(g).sort(byPos));
   $('#jCat').hidden=GROUPES.length<2;setH($('#jCat'),[...GROUPES.map(g=>[g,g]),['','Toutes']].map(([v,l])=>`<button data-jc="${esc(v)}" aria-pressed="${v===cat}">${esc(l)}</button>`).join(''));
-  setH($('#jCap'),ALL.length?`<span id="jCount">${pl_(ALL.length,'joueur')}</span>`:'');
+  const AC=ALL.filter(accNeed),an=AC.filter(j=>j.acc).length;
+  setH($('#jCap'),ALL.length?`<span id="jCount">${pl_(ALL.length,'joueur')}</span>${AC.length?`<button type="button" class="sm" id="acOpen" aria-haspopup="dialog">Accords des parents : ${an} sur ${AC.length}</button>`:''}`:'');
   const lv=GV.length>1?3:2;
   setH(L,!GROUPES.length?'<div class="empty" style="margin:18px var(--px)">Choisis d’abord tes catégories.<br><a class="btn pri" href="#partage" style="margin-top:12px">Ouvrir les paramètres</a></div>':
     !ALL.length?`<div class="empty" style="margin:18px var(--px)"><b>Aucun joueur${cat?' en '+esc(cat):''} pour l’instant</b><br>Ajoute toute l’équipe en une fois, un prénom par ligne.<br><button class="pri" data-jadd="all" style="margin-top:12px">Ajouter mes joueurs</button></div>`:
     GV.map(g=>{const P=players(g).sort(byPos);if(!P.length)return'';const rows=loadRows(g),held=heldLast(g),ST=prStats(g,seasonStart(),today());let po=null;
       return(lv===3?`<h2 class="jg">${esc(g)}</h2>`:'')+P.map(j=>{const w=watchOf(j,rows,held),r=ST.find(x=>x.j.id===j.id),p=r?.den?pct_(r.brut):'',k=POS[j.poste]?j.poste:'';let h='';
         if(k!==po){const f=po===null?'':'</div>';po=k;const n=P.filter(x=>(POS[x.poste]?x.poste:'')===k).length;h=`${f}<h${lv} class="pg"${pSt(j)}>${k?n>1?JPL[k]:k:'Poste à définir'}</h${lv}><div class="jgr">`}
-        return h+`<a class="lig" href="${jHref(j.id)}">${av(j)}<span><b>${esc(jn(j))}${mutStar(j)}</b>${w?`<small class="${w.lvl>2?'al':'wa'}">${esc(w.t)}</small>`:p?`<small class="pr">${p} de présence</small>`:''}</span></a>`}).join('')+'</div>'}).join(''));
+        return h+`<a class="lig" href="${jHref(j.id)}">${av(j)}<span><b>${esc(jn(j))}${mutStar(j)}</b>${w?`<small class="${w.lvl>2?'al':'wa'}">${esc(w.t)}</small>`:p?`<small class="pr">${p} de présence</small>`:''}${accNeed(j)&&!j.acc&&an?'<small class="wa">Accord des parents à recevoir</small>':''}</span></a>`}).join('')+'</div>'}).join(''));
   $('#eff').classList.toggle('fo',!!jq);document.body.classList.toggle('jfo',!!jq);
   const ch=jSel!==(jq?.id||null);jSel=jq?.id||null;if(!$('#jFi .mn[open]')||ch)setH($('#jFi'),jq?jFiche(jq):'');
   setHdr();
@@ -2921,7 +2983,7 @@ function renderDay(){
   const td=today(),N=new Date(),now=N.getHours()*60+N.getMinutes(),IT=dayItems(td);
   $('#hDate').innerHTML=`<span>${N.toLocaleDateString('fr-FR',{weekday:'long'})}</span> <span>${N.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</span>`;
   $('#hSub').textContent=IT.length?IT.slice(0,3).map(daySay).map((s,i)=>i?s.replace(/^Les /,'les '):s).join(', '):'Rien de prévu aujourd’hui';
-  $('#hKq').hidden=!GROUPES.some(g=>players(g).length);
+  $('#hKq').hidden=!GROUPES.some(g=>players(g).length);$('#hQx').hidden=$('#hKq').hidden||!qxOk();
   const G=IT.map(it=>({it,L:daySteps(it,now)})),all=G.flatMap(x=>x.L).slice().sort((a,b)=>(a.t??0)-(b.t??0));
   const cur=all.find(s=>!s.ok&&s.end>now&&(s.t==null||s.t-now<=45))||all.find(s=>s.prep&&!s.ok&&s.end>now)||all.find(s=>s.pre&&!s.ok&&s.end>now);
   const step=s=>{const on=s===cur,A=s.at||`href="${s.href}"`,tg=/href=/.test(A)?'a':'button',tx=`<span><b>${s.ok?'<span class="sr">Fait : </span>':''}${esc(s.ti)}</b>${s.su?`<small>${esc(s.su)}</small>`:''}</span>`;
@@ -2955,6 +3017,7 @@ function kqRender(){const d=today(),L=kqGs(),P=players(kqg);
   $('#kqL').innerHTML=KQ.map(([q,ic,l])=>{const e=moAll(q).find(x=>x.id===moId(d,kqg))?.entries||{},n=P.filter(j=>kDone(q,e[j.id])).length;
     return`<button type="button" class="lig" data-kq="${q}|${esc(d)}|${esc(kqg)}"><span class="lic" aria-hidden="true">${ic}</span><span><b>${esc(l)}</b><small>${n?`${n} sur ${P.length} ${n>1?'ont':'a'} répondu`:'Aucune réponse aujourd’hui'}</small></span>${CHV}</button>`}).join('')}
 $('#kqQx').onclick=()=>{$('#kqDlg').close();qxOpen(kqg)};
+$('#hQx').onclick=()=>{const L=kqGs();qxOpen([...dayItems(today()).map(i=>i.g),L[0]].find(g=>L.includes(g)))};
 $('#hKq').onclick=()=>{$('#kqQx').hidden=!qxOk();const L=kqGs();if(!L.length)return;kqg=[...dayItems(today()).map(i=>i.g),$('#moG').value,L[0]].find(g=>L.includes(g));kqRender();$('#kqDlg').showModal()};
 $('#kqG').addEventListener('click',e=>{const b=e.target.closest('[data-kqg]');if(!b)return;kqg=b.dataset.kqg;kqRender();$('#kqG [aria-pressed=true]').focus()});
 const mGo=id=>{if(!S.matchs.some(m=>m.id===id))return;if(mT)flushM();MID=id;localStorage.setItem('co-mid',id);loadMD(true);renderMatch();plMid=id;localStorage.setItem('co-pl',id);renderPlan()};
@@ -3039,7 +3102,7 @@ const inMz=()=>{const a=document.activeElement;return a&&a.closest&&a.closest('[
 function loadMD(force){
   MID=mPick();const m=S.matchs.find(x=>x.id===MID);
   if(!m){if(!(MD&&MD.id===MID))MD=null;return}
-  if(!force&&MD&&MD.id===m.id&&(Date.now()-mEditAt<4000||mT))return;
+  if(MD&&MD.id===m.id&&(NS.has('ma'+m.id)||!force&&(Date.now()-mEditAt<4000||mT)))return;
   MD=mNorm(JSON.parse(JSON.stringify(m)));
 }
 const mJ=id=>S.joueurs.find(j=>j.id===id);
@@ -3052,7 +3115,7 @@ const setSt=t=>$$('.save-st').forEach(e=>e.textContent=t);
 function touch(){mEditAt=Date.now();setSt('Modifications…');clearTimeout(mT);mT=setTimeout(flushM,700)}
 async function flushM(){
   clearTimeout(mT);mT=null;if(!MD)return;
-  const{id,...o}=MD;const ok=await save('matchs',id,o);setSt(ok?'Enregistré':'Non enregistré');
+  const{id,...o}=MD;const mt=async()=>{const w=MD?.id===id?(({id:_,...x})=>x)(MD):o,ok=await save('matchs',id,w);setSt(ok?'Enregistré':'Non enregistré');return nsv('ma'+id,ok,mt)};await mt();
 }
 addEventListener('pagehide',()=>{if(mT)flushM()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mT)flushM()});
@@ -3203,7 +3266,7 @@ $('#v-eval').addEventListener('click',e=>{const b=e.target.closest('button,th');
     const w=EVW[id]||(EVW[id]=JSON.parse(JSON.stringify(S.evals.find(x=>x.id===id)||{joueur:evJ,saison:sa,per:evPer,n:{}})));w.n=w.n||{};
     if(w.n[c]===+v)delete w.n[c];else w.n[c]=+v;w.date=today();evRender();$('#evSt').textContent='Modifications…';
     clearTimeout(evT);evT=setTimeout(evFlush,600)}});
-async function evFlush(){evT=null;let ok=true;for(const id of Object.keys(EVW)){const{id:_,...o}=EVW[id];if(!await save('evals',id,o))ok=false;delete EVW[id]}$('#evSt').textContent=ok?'Enregistré':'Non enregistré'}
+async function evFlush(){evT=null;let ok=true;for(const id of Object.keys(EVW)){const{id:_,...o}=EVW[id];if(nsv('ev'+id,await save('evals',id,o),evFlush))delete EVW[id];else ok=false}$('#evSt').textContent=ok?'Enregistré':'Non enregistré'}
 addEventListener('pagehide',()=>{if(evT)evFlush()});
 // grille modifiable (Paramètres)
 function grRender(){$('#grForm').innerHTML=evGrid().map(d=>`<div class="gr-dom"><label for="gr_${d.id}">${esc(d.nom)}${d.gk?' (gardiens seulement)':''}</label><textarea id="gr_${d.id}" data-grd="${d.id}" data-grn="${esc(d.nom)}">${esc(d.crit.map(c=>c.nom).join('\n'))}</textarea></div>`).join('')}
@@ -3292,7 +3355,7 @@ const blForm=()=>{const o={};$$('[data-bl]').forEach(e=>{if(e.value.trim())o[e.d
 $('#blSais').onclick=()=>{$('#blA').value=seasonStart();$('#blB').value=today();blRender()};
 $('#v-bilan').addEventListener('input',e=>{if(!e.target.dataset.bl)return;const j=S.joueurs.find(x=>x.id===$('#blJ').value);if(!j)return;
   $('#blPrev').innerHTML=blHTML(j,$('#blA').value,$('#blB').value||today(),blForm());$('#blSt').textContent='Modifications…';
-  clearTimeout(blT);const id=blId();blT=setTimeout(async()=>{blT=null;const ok=await save('bilans',id,{joueur:j.id,a:$('#blA').value,...blForm(),at:today()});$('#blSt').textContent=ok?'Enregistré':'Non enregistré'},700)});
+  clearTimeout(blT);const id=blId();blT=setTimeout(async()=>{blT=null;const o={joueur:j.id,a:$('#blA').value,...blForm(),at:today()},go=async()=>{const ok=await save('bilans',id,o);$('#blSt').textContent=ok?'Enregistré':'Non enregistré';return nsv('bl'+id,ok,go)};go()},700)});
 $('#blPrint').onclick=()=>{const j=S.joueurs.find(x=>x.id===$('#blJ').value);if(!j)return;$('#print').innerHTML=blHTML(j,$('#blA').value,$('#blB').value||today(),blForm());
   const t=document.title;document.title='Bilan '+j.nom;setTimeout(()=>{print();document.title=t},50)};
 $('#blPrintAll').onclick=()=>{const j0=S.joueurs.find(x=>x.id===$('#blJ').value);if(!j0)return;const a=$('#blA').value||seasonStart(),b=$('#blB').value||today();
@@ -3469,13 +3532,13 @@ const IDW={},IDT={};let idEditAt=0;
 const idClone=o=>JSON.parse(JSON.stringify(o));
 /* copie de travail d'un document (collection identite ou plans) : rechargée seulement si on n'est pas en train d'écrire */
 function idWork(c,id,def){
-  const src=S[c].find(x=>x.id===id),busy=IDT[c+id]||Date.now()-idEditAt<3000;
+  const src=S[c].find(x=>x.id===id),busy=IDT[c+id]||NS.has('id'+c+id)||Date.now()-idEditAt<3000;
   if(!IDW[c+id]||(!busy&&src))IDW[c+id]=src?idClone(src):def();
   return IDW[c+id];
 }
 function idQueue(c,id,st){
   idEditAt=Date.now();$(st).textContent='Modifications…';clearTimeout(IDT[c+id]);
-  IDT[c+id]=setTimeout(async()=>{IDT[c+id]=null;const{id:_,maj,...o}=IDW[c+id];const ok=await save(c,id,o);$(st).textContent=ok?'Enregistré':'Non enregistré'},700);
+  const go=async()=>{IDT[c+id]=null;const{id:_,maj,...o}=IDW[c+id];const ok=await save(c,id,o);$(st).textContent=ok?'Enregistré':'Non enregistré';return nsv('id'+c+id,ok,go)};IDT[c+id]=setTimeout(go,700);
 }
 const idSet=(o,path,v)=>{const k=path.split('.');let t=o;for(let i=0;i<k.length-1;i++)t=t[k[i]]=t[k[i]]&&typeof t[k[i]]==='object'?t[k[i]]:{};t[k[k.length-1]]=v};
 const idGetv=(o,path)=>path.split('.').reduce((t,k)=>t?.[k],o);
@@ -3639,7 +3702,7 @@ async function initDb(){
   db=d;$('#moQx').hidden=!qxOk();$('#role').textContent=OWN?(EXT?'Responsable':'Propriétaire'):(EXT?'Éducateur':'Éducateur invité');return true;
 }
 async function boot(){
-  if(EXT&&/^#q=[0-9a-f]{32}$/.test(location.hash)){qOpen(location.hash.slice(3));return}
+  if(EXT&&/^#[ql]=[0-9a-f]{32}$/.test(location.hash)){qOpen(location.hash.slice(3),location.hash[1]==='l');return}
   if(EXT){
     if(!EXT.configured){clearTimeout(timer);setSync('off','Base non configurée');openGate('login');$('#lgErr').textContent='Le fichier config.js n’est pas encore rempli : suis le guide LISEZMOI.';return}
     try{if(localStorage.getItem('co-nokeep')&&!sessionStorage.getItem('co-alive'))await EXT.logout()}catch(e){}

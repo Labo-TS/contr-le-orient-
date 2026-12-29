@@ -325,3 +325,74 @@ grant  execute on function public.guichet_fermer(text)                         t
 grant  execute on function public.entree_ecrire(text, text, text, jsonb)        to authenticated;
 grant  execute on function public.guichet_infos(text)                          to anon, authenticated;
 grant  execute on function public.guichet_repondre(text, text, jsonb)           to anon, authenticated;
+
+-- =====================================================================
+--  Lien fixe par catégorie : envoyé une seule fois au groupe.
+--  Le coach y ouvre le questionnaire du moment (une ligne « guichets »).
+--  Sans questionnaire ouvert, le lien ne montre rien, pas même les prénoms.
+-- =====================================================================
+create table if not exists public.liens (
+  cle        text primary key,
+  owner      uuid not null references auth.users(id) on delete cascade,
+  groupe     text not null check (length(groupe) between 1 and 40),
+  guichet    text references public.guichets(cle) on delete set null,
+  created_at timestamptz not null default now(),
+  unique (owner, groupe)
+);
+alter table public.liens enable row level security;   -- aucune règle : personne n'y accède directement
+revoke all on public.liens from anon, authenticated, public;
+
+-- le lien de la catégorie (créé la première fois ; p_neuf : nouvelle adresse, l'ancienne ne marche plus)
+create or replace function public.lien_du_groupe(p_groupe text, p_neuf boolean default false) returns jsonb
+language plpgsql security definer set search_path = public, extensions, pg_temp as $$
+declare l liens; g guichets;
+begin
+  if auth.uid() is null or not public.is_member() then raise exception 'réservé aux éducateurs'; end if;
+  insert into liens (cle, owner, groupe) values (encode(extensions.gen_random_bytes(16), 'hex'), auth.uid(), p_groupe)
+    on conflict (owner, groupe) do nothing;
+  if p_neuf then
+    update liens set cle = encode(extensions.gen_random_bytes(16), 'hex') where owner = auth.uid() and groupe = p_groupe;
+  end if;
+  select * into l from liens where owner = auth.uid() and groupe = p_groupe;
+  select * into g from guichets where cle = l.guichet and not ferme and expire > now();
+  return jsonb_build_object('cle', l.cle, 'q', g.q, 'ctx', g.ctx, 'guichet', g.cle);
+end $$;
+
+-- choisir ce que le lien affiche : un guichet ouvert de la même catégorie, ou rien (null)
+create or replace function public.lien_poser(p_groupe text, p_guichet text) returns boolean
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if auth.uid() is null or not public.is_member() then raise exception 'réservé aux éducateurs'; end if;
+  if p_guichet is not null and not exists (select 1 from guichets
+       where cle = p_guichet and owner = auth.uid() and groupe = p_groupe and not ferme and expire > now()) then return false; end if;
+  update liens set guichet = p_guichet where owner = auth.uid() and groupe = p_groupe;
+  return found;
+end $$;
+
+-- téléphone : null = lien inconnu ; {attente:true} = rien à remplir ; sinon comme guichet_infos
+create or replace function public.lien_infos(p_lien text) returns jsonb
+language plpgsql stable security definer set search_path = public, pg_temp as $$
+declare l liens;
+begin
+  select * into l from liens where cle = p_lien;
+  if not found then return null; end if;
+  return coalesce(public.guichet_infos(l.guichet), jsonb_build_object('attente', true, 'groupe', l.groupe));
+end $$;
+
+-- p_q et p_date : le questionnaire que le joueur a sous les yeux ; 'change' s'il n'est plus celui du lien
+create or replace function public.lien_repondre(p_lien text, p_q text, p_date date, p_joueur text, p_rep jsonb) returns text
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare g guichets;
+begin
+  select x.* into g from liens l join guichets x on x.cle = l.guichet
+   where l.cle = p_lien and not x.ferme and x.expire > now();
+  if not found or g.q is distinct from p_q or g.date is distinct from p_date then return 'change'; end if;
+  return public.guichet_repondre(g.cle, p_joueur, p_rep);
+end $$;
+
+revoke execute on function public.lien_du_groupe(text, boolean) from public, anon;
+revoke execute on function public.lien_poser(text, text)        from public, anon;
+grant  execute on function public.lien_du_groupe(text, boolean) to authenticated;
+grant  execute on function public.lien_poser(text, text)        to authenticated;
+grant  execute on function public.lien_infos(text)              to anon, authenticated;
+grant  execute on function public.lien_repondre(text, text, date, text, jsonb) to anon, authenticated;
